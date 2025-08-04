@@ -1,0 +1,48 @@
+# Netlify configuration for RV Labs website
+# Netlify offers 100GB bandwidth and 300 build minutes per month for free
+
+[build]
+  # Build command for Astro
+  command = "npm run build"
+  # Output directory
+  publish = "dist"
+
+[build.environment]
+  # Node version
+  NODE_VERSION = "18"
+
+# Custom headers for better performance and security
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Security headers
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Cache static assets for 1 year
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache HTML files for 1 hour
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Cache CSS and JS files for 1 year
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Redirect from www to apex domain (optional, you can enable this later)
+# [[redirects]]
+#   from = "https://www.rvlabs.app/*"
+#   to = "https://rvlabs.app/:splat"
+#   status = 301
+#   force = true
