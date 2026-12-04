@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="turbo">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RV Labs</title>
+  <meta name="description" content="RV Labs: small apps with big mascots, made in Mallorca by Guille.">
+  <meta name="theme-color" content="#0000a8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://grojasv.github.io/rvlabs-website/">
+  <meta property="og:title" content="RV Labs">
+  <meta property="og:description" content="Small apps with big mascots, made in Mallorca.">
+  <meta property="og:image" content="https://grojasv.github.io/rvlabs-website/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Decided before the first paint, so the page never flashes the wrong theme or skips the boot screen.
+    (function () {
+      var d = document.documentElement, get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
+      var theme = get(localStorage, 'rvlabs.theme');
+      if (theme) d.dataset.theme = theme;
+      if (get(localStorage, 'rvlabs.crt') === 'off') d.dataset.crt = 'off';
+      var forced = /[?&]intro\b/.test(location.search);
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!calm && (forced || !get(sessionStorage, 'rvlabs.intro'))) d.classList.add('boot');
+    })();
+  </script>
+</head>
+<body>
+  <div id="boot" class="boot-screen" aria-hidden="true"><pre id="bootText"></pre><p class="boot-skip">tap or press any key to skip</p></div>
+
+  <header class="bar" role="navigation" aria-label="Menu">
+    <span aria-hidden="true">≡</span>
+    <a href="#projects"><b>P</b>rojects</a>
+    <a href="#about"><b>A</b>bout</a>
+    <a href="https://github.com/grojasv"><b>G</b>itHub</a>
+    <span class="clock" id="clock" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <section class="win hero" aria-labelledby="heroTitle">
+      <h2 class="win-title" aria-hidden="true">═ RVLABS.EXE ═</h2>
+      <h1 id="heroTitle" class="sr">RV Labs</h1>
+      <pre class="logo" id="logo" aria-hidden="true"></pre>
+      <p class="tag">Small apps. Big mascots. Made in Mallorca.</p>
+      <p class="prompt"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="typed"></span><span class="cur" aria-hidden="true"></span></p>
+      <div class="parade" id="parade" aria-label="The mascots"></div>
+    </section>
+
+    <section class="win" id="projects" aria-labelledby="projectsTitle">
+      <h2 class="win-title" id="projectsTitle">═ PROJECTS ═ <span id="count"></span> file(s) ═</h2>
+      <div class="split">
+        <ul class="files" id="files" role="listbox" aria-label="Projects"></ul>
+        <div class="panes" id="panes"></div>
+      </div>
+    </section>
+
+    <section class="win" id="about" aria-labelledby="aboutTitle">
+      <h2 class="win-title" id="aboutTitle">═ ABOUT.TXT ═</h2>
+      <p>Hola! I'm Guille. I build small apps for the people around me, from Mallorca.</p>
+      <p>Every one gets a mascot, three languages and no build step. Each one is a web page you can install on your phone, and all the code is public.</p>
+      <p class="actions"><a class="btn" href="https://github.com/grojasv">► github.com/grojasv</a></p>
+    </section>
+  </main>
+
+  <footer class="status" aria-label="Shortcuts">
+    <span class="keys"><b>1-5</b> Select</span>
+    <span class="keys"><b>↑↓</b> Browse</span>
+    <span class="keys"><b>Enter</b> Play</span>
+    <button type="button" id="themeBtn"><b>T</b> Theme: <span id="themeName"></span></button>
+    <button type="button" id="crtBtn"><b>C</b> CRT <span id="crtName"></span></button>
+  </footer>
+
+  <div class="crt" aria-hidden="true"></div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,89 +1,37 @@
-# 🚀 RV Labs - Mobile Development Studio
+<h1 align="center">RV Labs</h1>
 
-**A modern, lightweight website built with Astro featuring authentic RV Labs branding and mobile-first design**
+<p align="center">Small apps with big mascots, made in Mallorca.</p>
 
-**🌐 [Live Site](https://rvlabs.netlify.app/)**
+<p align="center"><a href="https://grojasv.github.io/rvlabs-website/"><b>▶ Open the site</b></a></p>
 
----
+<p align="center"><img src="assets/og.png" width="760" alt="The RV Labs site: a DOS-style screen with five mascots"></p>
 
-## ✨ Features & What Makes This Special
+## What it is
 
-⚡ **Lightning-Fast Performance**
-- Built with Astro for optimal speed and SEO
-- Mobile-first responsive design
-- Perfect Lighthouse scores across all metrics
-- Optimized assets and minimal JavaScript
+- **A shelf of my personal projects**, each one hosted by its own mascot.
+- **DOS style**: a boot screen, a file list, five themes and a CRT switch.
+- **Keyboard friendly**: `1`-`5` select a project, `Enter` plays it, `T` changes the theme, `C` switches the CRT layer.
 
-🎨 **Authentic RV Labs Branding**
-- Signature yellow and dark blue color scheme
-- Custom RV Labs logo and favicon
-- Heart animation in footer (just like the original!)
-- Professional mobile development studio aesthetic
+## The projects
 
-📱 **Mobile-First Excellence**
-- Responsive design optimized for all devices
-- Touch-friendly targets (minimum 44px)
-- Smooth animations and transitions
-- Accessible design with proper contrast ratios
+| | Project | What it is |
+|---|---|---|
+| <img src="assets/mascots/padel-score.svg" width="48" alt=""> | [padel-score](https://github.com/grojasv/padel-score) | Bolo keeps the score of your padel match and calls every point out loud. |
+| <img src="assets/mascots/gym-coach.svg" width="48" alt=""> | [gym-coach](https://github.com/grojasv/gym-coach) | El Titán, a cartoon luchador, coaches your workout. |
+| <img src="assets/mascots/heladero-loco.svg" width="48" alt=""> | [heladero-loco](https://github.com/grojasv/heladero-loco) | A mad scientist helps you build protein ice cream tubs. |
+| <img src="assets/mascots/laboratorio-mellis.svg" width="48" alt=""> | [laboratorio-mellis](https://github.com/grojasv/laboratorio-mellis) | Learning games for 7-year-olds, hosted by two twin scientists. |
+| <img src="assets/mascots/economics-game.svg" width="48" alt=""> | [economics-game](https://github.com/grojasv/economics-game) | Economics games for adults, hosted by Duro, a coin with opinions. |
 
-🚀 **Multi-Platform Deployment**
-- Configured for Netlify, Vercel, Cloudflare Pages, and GitHub Pages
-- Automatic deployments with GitHub integration
-- Custom domain support (rvlabs.app)
-- Comprehensive deployment guides included
-
-## 🚀 Quick Start
+## Run it locally
 
 ```bash
-git clone https://github.com/grojasv/rvlabs-website.git
-cd rvlabs-website
-npm install && npm run dev
+python3 -m http.server 8770
 ```
 
-## ��️ Technical Stack
+Then open http://localhost:8770/.
 
-- **Framework**: Astro
-- **Styling**: Custom CSS with mobile-first approach
-- **Deployment**: Multi-platform support (Netlify, Vercel, Cloudflare)
-- **Performance**: Optimized assets and minimal JavaScript
-- **Branding**: Authentic RV Labs design system
+## More
 
-## 📋 Development Commands
-
-```bash
-npm install          # Install dependencies
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-```
-
-## �� Deployment Options
-
-### **Netlify (Recommended)**
-- Free tier: 100GB bandwidth, 300 build minutes/month
-- Automatic deployments from GitHub
-- Custom domain support with SSL
-
-### **Vercel**
-- Free tier: 100GB bandwidth, serverless functions
-- Edge network for global performance
-- One-click deployment
-
-### **Cloudflare Pages**
-- Free tier: Unlimited requests, 20,000 builds/month
-- Global edge network
-- Extremely fast loading times
-
-### **GitHub Pages**
-- Free for public repositories
-- GitHub Actions deployment workflow included
-
-## 📞 Contact
-
-**Built with 💛 from Mallorca - just like the original!**
-
-For questions about RV Labs services: **hello@rvlabs.app**
-
----
-
-**Made with 🚀 for mobile development excellence!**
+- Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is.
+- To add a project, add an entry to `projects.js`, its mascot to `assets/mascots/` and two screenshots to `assets/shots/`.
+- `scripts/test-site.mjs` checks the page in Chrome: `npm i playwright-core`, then `node scripts/test-site.mjs . /tmp/shots`.
