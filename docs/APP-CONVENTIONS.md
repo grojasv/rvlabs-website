@@ -16,7 +16,7 @@ Reference: the [padel-score README](https://github.com/grojasv/padel-score) and 
 4. `## What it does`: three to five bullets, one line each, bold lead-in. Check every claim against the code: the old READMEs are partly out of date.
 5. `## Run it locally`: one code block.
 6. `## More`: links to docs pages, SPEC.md, CHANGELOG.md. Everything long or technical from the old README moves to `docs/` (for example `docs/DEVELOPMENT.md`). Lose nothing.
-7. Footer: `<p align="center"><sub>Part of <a href="https://grojasv.github.io/rvlabs-website/">RV Labs</a>: small apps with big mascots.</sub></p>`
+7. Footer: `<p align="center"><sub>Part of <a href="https://rvlabs.app/">RV Labs</a>: small apps with big mascots.</sub></p>`
    No emoji in headings, no badges. Plain words, short sentences.
 
 ## 2. Browser-facing conventions (index.html, manifest, icons)
@@ -28,7 +28,7 @@ Reference: the [padel-score README](https://github.com/grojasv/padel-score) and 
 - Link preview: `icons/og.png` from `og.mjs` (name, the description in the app's default language, the app's main colour and a readable ink colour), plus
   `og:type`, `og:url`, `og:title`, `og:description`, `og:image` (absolute https://grojasv.github.io/<repo>/icons/og.png), `og:image:width`, `og:image:height`
   and `twitter:card` = `summary_large_image`.
-- Footer of the hub: a small, quiet link `RV Labs` to https://grojasv.github.io/rvlabs-website/ next to the version line. It must not compete with the app's own UI.
+- Footer of the hub: a small, quiet link `RV Labs` to https://rvlabs.app/ next to the version line. It must not compete with the app's own UI.
 
 ## 3. Mascot intro on load
 Target behaviour, the same in every app:

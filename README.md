@@ -2,7 +2,7 @@
 
 <p align="center">Small apps with big mascots, made in Mallorca.</p>
 
-<p align="center"><a href="https://grojasv.github.io/rvlabs-website/"><b>▶ Open the site</b></a></p>
+<p align="center"><a href="https://rvlabs.app/"><b>▶ Open the site</b></a></p>
 
 <p align="center"><img src="assets/og.png" width="760" alt="The RV Labs site: a DOS-style screen with five mascots"></p>
 
