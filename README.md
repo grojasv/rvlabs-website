@@ -35,3 +35,4 @@ Then open http://localhost:8770/.
 - Plain HTML, CSS and JavaScript with no build step. GitHub Pages serves the `main` branch as it is.
 - To add a project, add an entry to `projects.js`, its mascot to `assets/mascots/` and two screenshots to `assets/shots/`.
 - `scripts/test-site.mjs` checks the page in Chrome: `npm i playwright-core`, then `node scripts/test-site.mjs . /tmp/shots`.
+- [App conventions](docs/APP-CONVENTIONS.md): the README shape, intro, favicon and link preview that every app follows.
