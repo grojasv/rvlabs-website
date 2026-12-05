@@ -50,4 +50,12 @@ window.RV_PROJECTS = [
     color: '#7a2e1d',
     langs: 'ES CA EN',
   },
+  {
+    id: 'school-menu',
+    name: 'School Menu',
+    host: 'Gus',
+    blurb: "Gus, a little chef pot, serves today's school lunch and a dinner idea to go with it.",
+    color: '#178a78',
+    langs: 'CA ES EN',
+  },
 ];

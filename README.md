@@ -4,13 +4,13 @@
 
 <p align="center"><a href="https://rvlabs.app/"><b>▶ Open the site</b></a></p>
 
-<p align="center"><img src="assets/og.png" width="760" alt="The RV Labs site: a DOS-style screen with five mascots"></p>
+<p align="center"><img src="assets/og.png" width="760" alt="The RV Labs site: a DOS-style screen with three mascots"></p>
 
 ## What it is
 
 - **A shelf of my personal projects**, each one hosted by its own mascot.
 - **DOS style**: a boot screen, a file list, five themes and a CRT switch.
-- **Keyboard friendly**: `1`-`5` select a project, `Enter` plays it, `T` changes the theme, `C` switches the CRT layer.
+- **Keyboard friendly**: `1`-`7` select a project, `Enter` plays it, `T` changes the theme, `C` switches the CRT layer.
 
 ## The projects
 
