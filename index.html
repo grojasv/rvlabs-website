@@ -3,20 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RV Labs</title>
+  <title>RV Labs · small apps with big mascots</title>
   <meta name="description" content="RV Labs: small apps with big mascots, made in Mallorca by Guille.">
   <meta name="theme-color" content="#0000a8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="canonical" href="https://rvlabs.app/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RV Labs">
   <meta property="og:url" content="https://rvlabs.app/">
   <meta property="og:title" content="RV Labs">
   <meta property="og:description" content="Small apps with big mascots, made in Mallorca.">
   <meta property="og:image" content="https://rvlabs.app/assets/og.png?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The RV Labs site: a blue DOS screen with Bolo, Duro and Gus">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <noscript><style>.status, .parade, .split { display: none; }</style></noscript>
   <script>
     // Decided before the first paint, so the page never flashes the wrong theme or skips the boot screen.
     (function () {
@@ -48,27 +53,28 @@
       <pre class="logo" id="logo" aria-hidden="true"></pre>
       <p class="tag">Small apps. Big mascots. Made in Mallorca.</p>
       <p class="prompt"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="typed"></span><span class="cur" aria-hidden="true"></span></p>
-      <div class="parade" id="parade" aria-label="The mascots"></div>
+      <div class="parade" id="parade" role="group" aria-label="The mascots"></div>
     </section>
 
     <section class="win" id="projects" aria-labelledby="projectsTitle">
-      <h2 class="win-title" id="projectsTitle">═ PROJECTS ═ <span id="count"></span> file(s) ═</h2>
+      <h2 class="win-title" id="projectsTitle">═ PROJECTS ═<span id="count"></span> ═</h2>
       <div class="split">
         <ul class="files" id="files" role="listbox" aria-label="Projects"></ul>
         <div class="panes" id="panes"></div>
       </div>
+      <noscript><p>The shelf is drawn with JavaScript. Without it, every app and its code is at <a href="https://github.com/grojasv">github.com/grojasv</a>.</p></noscript>
     </section>
 
     <section class="win" id="about" aria-labelledby="aboutTitle">
       <h2 class="win-title" id="aboutTitle">═ ABOUT.TXT ═</h2>
       <p>Hola! I'm Guille. I build small apps for the people around me, from Mallorca.</p>
-      <p>Every one gets a mascot, three languages and no build step. Each one is a web page you can install on your phone, and all the code is public.</p>
+      <p>Every one gets a mascot with its own voice and jingle, three languages and no build step. Each one installs on your phone and works offline, makes share cards and backs up your data, and the mascots dress up for the holidays. All the code is public.</p>
       <p class="actions"><a class="btn" href="https://github.com/grojasv">► github.com/grojasv</a></p>
     </section>
   </main>
 
   <footer class="status" aria-label="Shortcuts">
-    <span class="keys"><b>1-7</b> Select</span>
+    <span class="keys"><b id="numKeys">1-9</b> Select</span>
     <span class="keys"><b>↑↓</b> Browse</span>
     <span class="keys"><b>Enter</b> Play</span>
     <button type="button" id="themeBtn"><b>T</b> Theme: <span id="themeName"></span></button>

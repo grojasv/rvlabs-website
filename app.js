@@ -29,7 +29,11 @@
 
   // ---------- projects: a file list on the left, one pane per project on the right ----------
   const files = $('files'), panes = $('panes'), parade = $('parade');
-  $('count').textContent = P.length;
+  files.style.setProperty('--digits', String(P.length).length); // 10 and up line up with 1-9
+  $('count').textContent = ` ${P.length} file(s)`;
+  // The number keys reach the first nine projects; the hint in the status bar says so, however many there are.
+  const keys = Math.min(P.length, 9);
+  $('numKeys').textContent = keys > 1 ? `1-${keys}` : '1';
   P.forEach((p, i) => {
     const li = document.createElement('li');
     li.setAttribute('role', 'option');
@@ -44,17 +48,19 @@
     pane.style.setProperty('--c', p.color);
     const shots = [1, 2].map((n) => {
       const wide = p.wide && p.wide[n - 1];
-      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${p.name} on a phone, screen ${n}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
+      const [w, h] = wide ? [1099, 508] : [508, 1099];
+      const alt = (p.shots && p.shots[n - 1]) || `screen ${n}`;
+      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${p.name} on a phone: ${alt}" width="${w}" height="${h}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
     }).join('');
     pane.innerHTML = `
       <div class="pane-top">
         <button type="button" class="tile" aria-label="${p.host} jumps"><img src="${mascot(p)}" alt=""></button>
         <div>
           <h3>${p.name}</h3>
-          <p class="host">Host: ${p.host} · ${p.langs}</p>
+          <p class="host">Host: ${p.host}<span class="langs">${p.langs}</span></p>
         </div>
       </div>
-      <p class="blurb" style="margin-top:16px">${p.blurb}</p>
+      <p class="blurb">${p.blurb}</p>
       <p class="actions"><a class="btn" href="${live(p)}">► Play</a><a class="btn alt" href="${source(p)}">Source</a></p>
       <figure class="shots">${shots}</figure>`;
     panes.append(pane);
