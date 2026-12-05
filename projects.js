@@ -42,4 +42,12 @@ window.RV_PROJECTS = [
     color: '#f5ecd9',
     langs: 'ES CA EN',
   },
+  {
+    id: 'bitacora',
+    name: 'Bitácora',
+    host: 'Sello',
+    blurb: 'Sello, a rubber stamp, keeps your flights, trains and stays on your phone, offline, and stamps every stop.',
+    color: '#7a2e1d',
+    langs: 'ES CA EN',
+  },
 ];

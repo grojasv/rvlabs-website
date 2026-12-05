@@ -21,6 +21,7 @@
 | <img src="assets/mascots/heladero-loco.svg" width="48" alt=""> | [heladero-loco](https://github.com/grojasv/heladero-loco) | A mad scientist helps you build protein ice cream tubs. |
 | <img src="assets/mascots/laboratorio-mellis.svg" width="48" alt=""> | [laboratorio-mellis](https://github.com/grojasv/laboratorio-mellis) | Learning games for 7-year-olds, hosted by two twin scientists. |
 | <img src="assets/mascots/economics-game.svg" width="48" alt=""> | [economics-game](https://github.com/grojasv/economics-game) | Economics games for adults, hosted by Duro, a coin with opinions. |
+| <img src="assets/mascots/bitacora.svg" width="48" alt=""> | [bitacora](https://github.com/grojasv/bitacora) | Sello, a rubber stamp, keeps your flights, trains and stays on your phone, offline, and stamps every stop. |
 
 ## Run it locally
 
