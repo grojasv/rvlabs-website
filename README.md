@@ -36,4 +36,4 @@ Then open http://localhost:8770/.
 - To add a project, add an entry to `projects.js`, its mascot to `assets/mascots/` and two screenshots to `assets/shots/`.
 - `scripts/test-site.mjs` checks the page in Chrome: `npm i playwright-core`, then `node scripts/test-site.mjs . /tmp/shots`.
 - `scripts/og-site.mjs` redraws the site banner (`assets/og.png`) from the mascots in `assets/mascots/`.
-- [App conventions](docs/APP-CONVENTIONS.md): the README shape, intro, favicon and link preview that every app follows.
+- [App conventions](docs/APP-CONVENTIONS.md): the README shape, intro, favicon and link preview that every app follows. The full standard and the template for new apps are in [rvlabs-skeleton](https://github.com/grojasv/rvlabs-skeleton).
