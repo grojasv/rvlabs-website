@@ -1,0 +1,40 @@
+# Add a project to the shelf
+
+A project is one entry in `projects.js` and three images. Nothing else changes: the file list, the parade, the
+`N file(s)` count, the boot screen's mascot count and the `1-N Select` hint in the status bar all follow `projects.js`.
+Add an app only once it is live at `https://grojasv.github.io/<id>/`.
+
+Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google Chrome must be installed).
+
+1. **The entry.** In `~/Lab/rvlabs-skeleton`, print the shelf from the live apps, in shelf order, the new one last:
+
+   ```bash
+   node scripts/shelf.mjs https://grojasv.github.io/padel-score/ … https://grojasv.github.io/<id>/
+   ```
+
+   Copy the new app's entry to the end of `projects.js` (id, name, host, blurb, color, langs, wide). Then add
+   `shots: ['what screenshot 1 shows', 'what screenshot 2 shows']`: the alt text of the two screenshots. Keep the blurb to
+   one or two short sentences (180 characters at most): who the mascot is, what the app does, and the one thing a visitor
+   would want to know. Not a feature list.
+
+2. **The mascot.** Copy the app's `docs/mascot.svg` to `assets/mascots/<id>.svg`. It is the drawing on the project's tile and
+   in the parade; it must be the same drawing the live app shows.
+
+3. **The screenshots.** Add a recipe for the app to `RECIPES` in `scripts/shots.mjs` (the two most telling screens, the mascot
+   in at least one; `?season=none` keeps costumes off), then run
+
+   ```bash
+   node scripts/shots.mjs <id>
+   ```
+
+   It writes `assets/shots/<id>-1.jpg` and `<id>-2.jpg`, 508 px wide (a landscape shot is 1099 × 508: mark it in
+   `wide: [false, true]`). Open both JPEGs and look at them.
+
+4. **Check.** `node scripts/test-site.mjs . /tmp/rvlabs-shots` must pass; it opens every project, checks its images and alt
+   text, and tries the shelf with 8 and 10 projects. Open the site locally (`python3 -m http.server 8770`) and look at the new
+   project at 390 × 844 and 1280 × 800.
+
+5. **The README.** Add a row to the table in `README.md`.
+
+The site banner (`assets/og.png`) does not change: by the owner's rule it shows Bolo, Duro and Gus only, however many apps
+there are. If a mascot on it is redrawn, run `node scripts/og-site.mjs` and bump `?v=` on the `og:image` in `index.html`.

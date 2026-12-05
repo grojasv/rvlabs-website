@@ -1,3 +1,4 @@
+// Checks the page in Chrome: node scripts/test-site.mjs . <outDir for screenshots>. Needs `npm i playwright-core`.
 import { chromium } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -21,7 +22,7 @@ await p.screenshot({ path: join(out, 'desktop.png'), fullPage: true });
 await p.reload(); await p.waitForTimeout(300);
 ok(!(await p.locator('#boot').isVisible()), 'no boot on reload in the same session');
 await p.keyboard.press('3'); await p.waitForTimeout(700);
-ok((await p.locator('.pane.on h3').textContent()) === 'Heladero Loco', 'key 3 selects the third project');
+ok((await p.locator('.pane.on h3').textContent()) === await p.evaluate(() => RV_PROJECTS[2].name), 'key 3 selects the third project');
 await p.screenshot({ path: join(out, 'desktop-3.png') });
 await p.keyboard.press('t'); ok((await p.evaluate(() => document.documentElement.dataset.theme)) === 'amber', 'T switches theme');
 await p.screenshot({ path: join(out, 'amber.png') });
@@ -45,7 +46,7 @@ for (const [w, h] of [[390, 844], [320, 568]]) {
   await p.goto(U); await p.waitForTimeout(3200);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `no sideways scroll at ${w}px`);
   await p.locator('.parade button').nth(4).tap(); await p.waitForTimeout(800);
-  ok((await p.locator('.pane.on h3').textContent()) === 'Economics Game', `parade tap selects a project at ${w}px`);
+  ok((await p.locator('.pane.on h3').textContent()) === await p.evaluate(() => RV_PROJECTS[4].name), `parade tap selects a project at ${w}px`);
   await p.screenshot({ path: join(out, `mobile-${w}.png`), fullPage: true });
 }
 // share image: the hero, without the CRT flicker
@@ -55,5 +56,77 @@ await p.goto(U); await p.waitForTimeout(600);
 await p.addStyleTag({ content: '.crt{animation:none}.status{display:none}main{padding-top:6px}.hero{margin-top:22px}#typed:after{content:"dir /projects"}#typed{font-size:0}#typed:after{font-size:24px}' });
 await p.waitForTimeout(200);
 await p.screenshot({ path: join(out, 'og.png') });
+
+// ---------- the shelf follows projects.js ----------
+const projects = await (async () => { const q = await page(1280, 800); await q.goto(U); return q.evaluate(() => window.RV_PROJECTS); })();
+p = await page(1280, 800);
+await p.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1'));
+await p.goto(U); await p.waitForTimeout(300);
+ok((await p.locator('#count').textContent()).trim() === `${projects.length} file(s)`, 'the window title counts the projects');
+ok((await p.locator('#numKeys').textContent()) === `1-${Math.min(projects.length, 9)}`, 'the status hint gives the right number keys');
+for (const [i, pr] of projects.entries()) {
+  await p.keyboard.press(String(i + 1)); await p.waitForTimeout(350);
+  ok((await p.locator('.pane.on h3').textContent()) === pr.name, `key ${i + 1} opens ${pr.name}`);
+  const imgs = await p.locator('.pane.on img').evaluateAll((els) => els.map((e) => ({ ok: e.complete && e.naturalWidth > 0, alt: e.alt, w: e.getAttribute('width'), src: e.src })));
+  ok(imgs.length === 3 && imgs.every((m) => m.ok), `${pr.name}: mascot and both screenshots load`);
+  ok(imgs.slice(1).every((m) => m.w && !/screen \d$/.test(m.alt)), `${pr.name}: screenshots have a size and say what they show`);
+  ok(pr.shots && pr.shots.length === 2 && pr.blurb.length <= 180, `${pr.name}: projects.js entry has two shot captions and a short blurb`);
+}
+// ---------- the head: title, description, link preview, icons ----------
+const head = await p.evaluate(() => {
+  const m = (sel) => document.querySelector(sel)?.getAttribute('content') || document.querySelector(sel)?.getAttribute('href') || '';
+  return { title: document.title, desc: m('meta[name=description]'), img: m('meta[property="og:image"]'), alt: m('meta[property="og:image:alt"]'), card: m('meta[name="twitter:card"]'), canon: m('link[rel=canonical]'), icon: m('link[rel=icon]'), touch: m('link[rel=apple-touch-icon]'), lang: document.documentElement.lang };
+});
+ok(/RV Labs/.test(head.title) && head.desc.length > 20 && head.lang === 'en', 'title, description and language');
+ok(/^https:\/\/rvlabs\.app\/assets\/og\.png\?v=\d+$/.test(head.img) && head.alt && head.card === 'summary_large_image', 'link preview tags, with a cache-busting banner URL');
+ok(head.canon === 'https://rvlabs.app/' && head.icon && head.touch, 'canonical link, favicon and home-screen icon');
+// ---------- contrast of every theme (WCAG AA, 4.5:1) ----------
+const low = await p.evaluate(() => {
+  const lum = (c) => { const v = c.match(/\d+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const probe = document.createElement('i'); document.body.append(probe);
+  const col = (v) => { probe.style.color = `var(--${v})`; return getComputedStyle(probe).color; };
+  const out = [];
+  for (const t of ['turbo', 'amber', 'phosphor', 'c64', 'paper']) {
+    document.documentElement.dataset.theme = t;
+    for (const [a, b] of [['fg', 'bg'], ['hi', 'bg'], ['ac', 'bg'], ['bar-fg', 'bar'], ['hot', 'bar'], ['sel-fg', 'ac'], ['btn-fg', 'btn'], ['sel-fg', 'hi']]) {
+      const r = cr(col(a), col(b)); if (r < 4.5) out.push(`${t} ${a}/${b} ${r.toFixed(2)}`);
+    }
+  }
+  probe.remove(); document.documentElement.dataset.theme = 'turbo';
+  return out;
+});
+ok(low.length === 0, 'every theme reads at 4.5:1 or more' + (low.length ? `: ${low.join(', ')}` : ''));
+// ---------- focus can be seen on the bars ----------
+await p.keyboard.press('Tab');
+ok(await p.evaluate(() => { const e = document.activeElement, cs = getComputedStyle(e); return e.closest('.bar') && cs.outlineStyle !== 'none' && cs.backgroundColor !== getComputedStyle(e.parentElement).backgroundColor; }), 'a focused menu link is inverted and outlined');
+// ---------- no JavaScript, print ----------
+p = await page(390, 844, { javaScriptEnabled: false });
+await p.goto(U); await p.waitForTimeout(300);
+ok(await p.locator('noscript').first().evaluate(() => true) && /github\.com\/grojasv/.test(await p.content()) && !(await p.locator('.status').isVisible()), 'without JavaScript the page says where the apps are and hides dead controls');
+await p.screenshot({ path: join(out, 'nojs.png'), fullPage: true });
+p = await page(1280, 800);
+await p.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1'));
+await p.goto(U); await p.emulateMedia({ media: 'print' }); await p.waitForTimeout(300);
+ok((await p.locator('.pane:visible').count()) === projects.length && !(await p.locator('.bar').isVisible()), 'print shows every project and no bars');
+await p.screenshot({ path: join(out, 'print.png'), fullPage: true });
+// ---------- an eighth (and a tenth) project needs nothing but its entry and images ----------
+for (const extra of [1, 3]) {
+  p = await page(360, 640, { hasTouch: true, isMobile: true });
+  await p.route('**/projects.js', async (r) => {
+    const body = (await (await r.fetch()).text()).replace(/\];\s*$/, Array.from({ length: extra }, (_, k) => `{ id: 'fake-${k}', name: 'Fake ${k}', host: 'Testy', blurb: 'A temporary project with a rather long id.', color: '#336699', langs: 'CA ES EN', shots: ['one', 'two'] },`).join('') + '];');
+    r.fulfill({ body, contentType: 'text/javascript' });
+  });
+  await p.route('**/assets/*/fake-*', (r) => { const u = r.request().url().replace(/fake-\d+/, projects[0].id); r.continue({ url: u }); });
+  await p.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1'));
+  await p.goto(U); await p.waitForTimeout(400);
+  const n = projects.length + extra;
+  ok((await p.locator('#files li').count()) === n && (await p.locator('.parade button').count()) === n, `${n} projects: one row in the list and one mascot in the parade each`);
+  ok((await p.locator('#count').textContent()).trim() === `${n} file(s)` && (await p.locator('#numKeys').textContent()) === `1-${Math.min(n, 9)}`, `${n} projects: the count and the number-key hint follow`);
+  ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${n} projects: no sideways scroll at 360px`);
+  await p.keyboard.press(String(Math.min(n, 9))); await p.waitForTimeout(300);
+  ok((await p.locator('.pane.on h3').textContent()) === (n <= 9 ? `Fake ${extra - 1}` : 'Fake 1'), `${n} projects: the last number key reaches its project`);
+  await p.screenshot({ path: join(out, `projects-${n}.png`), fullPage: true });
+}
 ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await br.close(); server.close();

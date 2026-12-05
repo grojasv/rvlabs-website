@@ -3,7 +3,7 @@
 > The standard now lives in [rvlabs-skeleton](https://github.com/grojasv/rvlabs-skeleton): its `docs/CONVENTIONS.md` is the one to follow,
 > `scripts/audit.mjs <app>` checks an app against it, and new apps start from that template. This page is kept as the short version.
 
-Every RV Labs app (padel-score, gym-coach, heladero-loco, laboratorio-mellis, economics-game) follows the same
+Every RV Labs app (padel-score, gym-coach, heladero-loco, laboratorio-mellis, economics-game, bitacora, school-menu) follows the same
 README shape and the same browser-facing conventions. A new app should follow them too.
 
 The scripts in `scripts/` make the shared images. They need `npm i playwright-core` and Google Chrome:
