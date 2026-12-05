@@ -22,7 +22,7 @@ window.RV_PROJECTS = [
     id: 'heladero-loco',
     name: 'Heladero Loco',
     host: 'El Heladero Loco',
-    blurb: 'A mad scientist helps you build protein ice cream tubs for the Ninja CREAMi and learn which mix works.',
+    blurb: 'A goggle-wearing soft-serve swirl helps you build protein ice cream tubs for the Ninja CREAMi and learn which mix works.',
     color: '#8fe0c4',
     langs: 'ES CA EN',
   },
