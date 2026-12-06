@@ -143,6 +143,7 @@ for (const extra of [1, 3]) {
 }
 // ---------- language: Spanish for Spanish browsers, English for all the others, and no selector ----------
 ok(await p.evaluate(() => !document.querySelector('.bar a[href*="github.com"]') && !!document.querySelector('#about a[href*="github.com"]')), 'GitHub is in About, not in the menu');
+ok(await p.evaluate(() => !!document.querySelector('#about a[href*="linkedin.com/in/grojasv"]') && /Barkibu/.test(document.querySelector('#about').textContent)), 'About names the day job and links to LinkedIn');
 for (const [locale, es] of [['es-ES', true], ['es-MX', true], ['ca-ES', false], ['de-DE', false], ['en-US', false]]) {
   const q = await page(360, 640, { locale }); await q.goto(U + '?x'); await q.waitForTimeout(3600);
   const t = await q.evaluate(() => ({ lang: document.documentElement.lang, tag: document.querySelector('.tag').textContent, menu: document.querySelector('.bar a').textContent, count: document.getElementById('count').textContent, blurb: document.querySelector('.pane.on .blurb').textContent, play: document.querySelector('.pane.on .btn').textContent, send: document.getElementById('sendBtn').textContent, wide: document.documentElement.scrollWidth > innerWidth, left: [...document.querySelectorAll('[data-t]')].filter((e) => !e.textContent.trim()).length }));

@@ -21,6 +21,7 @@
     wProjects: '═ PROYECTOS ═', wAbout: '═ ACERCA.TXT ═', wContact: '═ POSTAL.EXE ═',
     about1: '¡Hola! Soy Guille. Hago apps pequeñas para la gente que tengo cerca, desde Mallorca.',
     about2: 'Cada una tiene su mascota, con voz y sintonía propias, tres idiomas y ni un solo paso de build. Todas se instalan en el móvil y funcionan sin conexión, hacen tarjetas para compartir y guardan copia de tus datos, y las mascotas se disfrazan en las fiestas. Todo el código es público.',
+    about3: 'Ese es el turno de noche. De día soy product engineer en Barkibu, donde cuido de la tarjeta con la que se paga al veterinario y mantengo producción en marcha con una flota de agentes de IA.',
     contact: '¿Has pillado un bug, quieres una app o solo pasabas a saludar? Manda una postal a Mallorca.',
     send: '► Mandar una postal', copy: 'Copiar dirección',
     kSelect: 'Elegir', kBrowse: 'Moverse', kPlay: 'Abrir', kTheme: 'Tema',
