@@ -10,7 +10,12 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const U = `http://127.0.0.1:${server.address().port}/`;
 const br = await chromium.launch({ channel: 'chrome' });
 const errs = [], mails = []; // headless Chrome has no mail app: a mailto it could not open is the proof one was asked for
-async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => r.url().startsWith('mailto:') ? mails.push(r.url()) : errs.push('failed ' + r.url())); return p; }
+// The panes read each app's What's new from the live app. Here every app answers with the same three lines (oldest first, to see
+// the page sort them), and Laboratorio Mellis with its own shape (a title, and `icon` as it was before its news moved to JSON).
+const NEWS = [1, 2, 3].map((id) => ({ id, version: `0.${id}.0`, date: `2020-01-0${id}`, emoji: '★', text: { es: `novedad ${id} <b>ya</b>`, ca: `novetat ${id}`, en: `news ${id} <b>now</b>` } }));
+const MELLIS = [{ id: 9, date: '2020-02-03', icon: '♥', title: { es: '¡Juego nuevo!', en: 'New game!' }, text: { es: 'Memory de los meses', en: 'Months Memory' } }];
+const newsRoute = (r) => r.fulfill({ json: /laboratorio-mellis/.test(r.request().url()) ? MELLIS : NEWS, headers: { 'access-control-allow-origin': '*' } });
+async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); await c.route('https://grojasv.github.io/*/data/news.json', newsRoute); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => r.url().startsWith('mailto:') ? mails.push(r.url()) : errs.push('failed ' + r.url())); return p; }
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 let p = await page(1280, 800);
 await p.goto(U); await p.waitForTimeout(500);
@@ -140,6 +145,31 @@ for (const extra of [1, 3]) {
   await p.keyboard.press(String(Math.min(n, 9))); await p.waitForTimeout(300);
   ok((await p.locator('.pane.on h3').textContent()) === [...projects.map((x) => x.name), ...Array.from({ length: extra }, (_, k) => `Fake ${k}`)][Math.min(n, 9) - 1], `${n} projects: the last number key reaches its project`);
   await p.screenshot({ path: join(out, `projects-${n}.png`), fullPage: true });
+}
+// ---------- what's new: each pane shows its app's two newest lines, read from the app ----------
+{
+  const q = await page(1280, 800); await q.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1')); await q.goto(U); await q.waitForTimeout(600);
+  const first = await q.locator('.pane.on .news').evaluate((e) => ({ shown: !e.hidden, head: e.querySelector('h4').textContent, lines: [...e.querySelectorAll('li')].map((li) => li.textContent), html: e.innerHTML }));
+  ok(first.shown && /WHAT’S NEW/.test(first.head) && first.lines.length === 2 && /03 JAN 2020 · v0\.3\.0★ news 3 now/.test(first.lines[0]) && /news 2/.test(first.lines[1]), `a pane shows the app's two newest lines, newest first, with date and version: ${first.lines.join(' / ')}`);
+  ok(!/<b>/.test(first.html), 'a news line is shown as text, never as markup');
+  const all = await q.locator('.pane .news').evaluateAll((els) => els.filter((e) => !e.hidden && e.querySelector('li')).length);
+  ok(all === projects.length, 'every project has its news');
+  const mi = projects.findIndex((x) => x.id === 'laboratorio-mellis');
+  if (mi >= 0) ok(/^03 FEB 2020♥ New game! Months Memory$/.test(await q.locator('.pane').nth(mi).locator('.news li').textContent()), 'an entry with a title and no version reads right');
+  await q.screenshot({ path: join(out, 'news.png') });
+  await q.context().close();
+  const s = await page(360, 640, { locale: 'es-ES' }); await s.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1')); await s.goto(U); await s.waitForTimeout(600);
+  ok(/NOVEDADES/.test(await s.locator('.pane.on .news h4').textContent()) && /03 ENE 2020 · v0\.3\.0★ novedad 3 ya/.test(await s.locator('.pane.on .news li').first().textContent()), 'a Spanish browser gets the news in Spanish');
+  ok(await s.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the news fits at 360px');
+  await s.context().close();
+  // An app that cannot be read (offline, no file yet, not JSON): its pane shows no news and the page is as before.
+  for (const [how, answer] of [['is offline', (r) => r.abort()], ['has no news file', (r) => r.fulfill({ status: 404, body: 'nope' })], ['answers with something else', (r) => r.fulfill({ body: '<html>', headers: { 'access-control-allow-origin': '*' } })]]) {
+    const c = await br.newContext({ viewport: { width: 1280, height: 800 } }); await c.route('https://grojasv.github.io/*/data/news.json', answer);
+    const b = await c.newPage(); const thrown = []; b.on('pageerror', (e) => thrown.push(e.message));
+    await b.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1')); await b.goto(U); await b.waitForTimeout(600);
+    ok(thrown.length === 0 && (await b.locator('.pane .news:not([hidden])').count()) === 0 && (await b.locator('.pane.on .blurb').isVisible()), `an app that ${how}: no news, nothing breaks`);
+    await c.close();
+  }
 }
 // ---------- language: Spanish for Spanish browsers, English for all the others, and no selector ----------
 ok(await p.evaluate(() => !document.querySelector('.bar a[href*="github.com"]') && !!document.querySelector('#about a[href*="github.com"]')), 'GitHub is in About, not in the menu');

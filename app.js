@@ -27,6 +27,7 @@
     kSelect: 'Elegir', kBrowse: 'Moverse', kPlay: 'Abrir', kTheme: 'Tema',
     title: 'RV Labs · apps pequeñas con mascotas grandes',
     description: 'RV Labs: apps pequeñas con mascotas grandes, hechas en Mallorca por Guille.',
+    news: '── NOVEDADES ──',
     files: (n) => ` ${n} archivo(s)`, host: 'Presenta', play: '► Abrir', source: 'Código',
     jumps: (h) => `${h} salta`, from: (h, n) => `${h}, de ${n}`, phone: (n, alt) => `${n} en un móvil: ${alt}`, screen: 'pantalla',
     labels: { Menu: 'Menú', 'The mascots': 'Las mascotas', Projects: 'Proyectos', Shortcuts: 'Atajos' },
@@ -37,6 +38,7 @@
     boot: (n) => ['RVLABS BIOS v2.0', '', 'Test de memoria ....... 640K OK', `Mascotas encontradas .. ${n}`, 'Paso de build ........ ninguno', 'Sentido del humor .... OK', '', 'C:\\> rvlabs.exe'],
     locale: 'es-ES',
   } : {
+    news: '── WHAT’S NEW ──',
     files: (n) => ` ${n} file(s)`, host: 'Host', play: '► Play', source: 'Source',
     jumps: (h) => `${h} jumps`, from: (h, n) => `${h}, from ${n}`, phone: (n, alt) => `${n} on a phone: ${alt}`, screen: 'screen',
     themes: ['Turbo blue', 'Amber', 'Phosphor', 'C64', 'Paper'], on: 'on', off: 'off',
@@ -107,6 +109,7 @@
       </div>
       <p class="blurb">${loc(p, 'blurb')}</p>
       <p class="actions"><a class="btn" href="${live(p)}">${T.play}</a><a class="btn alt" href="${source(p)}">${T.source}</a></p>
+      <div class="news" hidden></div>
       <figure class="shots">${shots}</figure>`;
     panes.append(pane);
 
@@ -140,6 +143,39 @@
     tile.classList.add('jump');
   });
   select(0);
+
+  // ---------- what's new: each app's own news for its players (its data/news.json), read live from the app ----------
+  // Nothing to keep up here: an app publishes a line and its pane shows it. An app that cannot be read just shows no news.
+  const NEWS_MAX = 2;
+  const plain = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\*\*/g, '').trim();
+  const say = (o) => plain(o && typeof o === 'object' ? o[ES ? 'es' : 'en'] || o.en || o.es || o.ca : o);
+  const day = (iso) => {
+    const d = new Date(`${iso}T12:00:00`);
+    if (isNaN(d)) return '';
+    const year = d.getFullYear() !== new Date().getFullYear() && { year: 'numeric' };
+    return d.toLocaleDateString(T.locale, { day: '2-digit', month: 'short', ...year }).toUpperCase().replace('.', '');
+  };
+  P.forEach(async (p, i) => {
+    try {
+      const r = await fetch(`${live(p)}data/news.json`);
+      if (!r.ok) return;
+      const items = (await r.json()).filter((n) => n && say(n.text)).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, NEWS_MAX);
+      if (!items.length) return;
+      const box = panes.querySelector(`.pane[data-i="${i}"] .news`);
+      const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+      const list = el('ul');
+      for (const n of items) {
+        const li = el('li');
+        li.append(
+          el('span', 'news-when', [day(n.date), n.version && `v${plain(n.version)}`].filter(Boolean).join(' · ')),
+          el('span', '', [plain(n.emoji || n.icon), say(n.title), say(n.text)].filter(Boolean).join(' ')),
+        );
+        list.append(li);
+      }
+      box.append(el('h4', '', T.news), list);
+      box.hidden = false;
+    } catch { /* offline, or the app has no news yet */ }
+  });
 
   // ---------- themes and the CRT switch ----------
   const THEMES = ['turbo', 'amber', 'phosphor', 'c64', 'paper'].map((id, i) => [id, T.themes[i]]);

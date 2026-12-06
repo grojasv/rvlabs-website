@@ -124,6 +124,14 @@ main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 14px 16px 28px; 
 .btn:hover, .btn:focus-visible { background: var(--hi); color: var(--sel-fg); }
 .btn:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--shadow); }
 
+/* What's new: the app's own latest lines, read live from the app (app.js). Hidden until they arrive. */
+.news { margin: 22px 0 0; }
+.news h4 { margin: 0 0 6px; color: var(--hi); font-size: inherit; font-weight: 400; }
+.news ul { list-style: none; margin: 0; padding: 0; max-width: 52ch; }
+.news li { margin: 0 0 8px; }
+.news li:last-child { margin-bottom: 0; }
+.news-when { display: block; color: var(--ac); }
+
 .shots { display: flex; gap: 18px; align-items: flex-end; margin: 24px 0 0; flex-wrap: wrap; }
 .shots img {
   display: block; height: 300px; width: auto; max-width: 100%;

@@ -10,6 +10,7 @@
 
 - **A shelf of my personal projects**, each one hosted by its own mascot.
 - **DOS style**: a boot screen, a file list, five themes and a CRT switch.
+- **What's new, live**: each project shows its app's two newest lines for players, read from the app's own `data/news.json`. Nothing to update here when an app ships.
 - **Keyboard friendly**: the number keys select a project, `Enter` plays it, `T` changes the theme, `C` switches the CRT layer.
 
 ## The projects

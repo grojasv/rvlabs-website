@@ -4,6 +4,10 @@ A project is one entry in `projects.js` and three images. Nothing else changes: 
 `N file(s)` count, the boot screen's mascot count and the `1-N Select` hint in the status bar all follow `projects.js`.
 Add an app only once it is live at `https://grojasv.github.io/<id>/`.
 
+The project's **What's new** needs nothing either: the page reads the app's own `https://grojasv.github.io/<id>/data/news.json`
+(the family standard: `id`, `version`, `date`, `emoji`, `text: { es, ca, en }`) and shows its two newest lines, in Spanish or
+English. An app without that file simply shows no news.
+
 Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google Chrome must be installed).
 
 1. **The entry.** In `~/Lab/rvlabs-skeleton`, print the shelf from the live apps, in shelf order, the new one last:
