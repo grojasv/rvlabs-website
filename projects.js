@@ -2,6 +2,7 @@
 // its mascot in assets/mascots/<id>.svg and two screenshots in assets/shots/<id>-1.jpg and <id>-2.jpg (scripts/shots.mjs).
 // Fields: id (the repo name, also the live URL), name, host (the mascot), blurb (one or two short sentences),
 // color (the mascot tile), langs, shots (what each screenshot shows, for its alt text), wide (which shots are landscape).
+// es: the Spanish blurb and shots (and host, when it changes), shown to Spanish browsers. Keep it as informal as the English.
 // The id, name, host, color and langs come from the app's app.json: rvlabs-skeleton's scripts/shelf.mjs prints them. See docs/ADD-A-PROJECT.md.
 window.RV_PROJECTS = [
   {
@@ -13,6 +14,7 @@ window.RV_PROJECTS = [
     langs: 'ES CA EN',
     shots: ['the hub with Bolo', 'the scoreboard at Golden Point, with Bolo’s hair spiked up'],
     wide: [false, true], // the scoreboard is landscape
+    es: { blurb: 'Bolo lleva el marcador de tu partido de pádel y canta cada punto en voz alta. Apunta con la voz o con el dedo; también vale para ping pong.', shots: ['el inicio, con Bolo', 'el marcador en Punto de Oro, con Bolo y los pelos de punta'] },
   },
   {
     id: 'gym-coach',
@@ -22,6 +24,7 @@ window.RV_PROJECTS = [
     color: '#ffc72c',
     langs: 'ES CA EN',
     shots: ['the routines, with El Titán', 'a timed exercise, with El Titán’s cue'],
+    es: { blurb: 'El Titán, un luchador de dibujos animados, te dirige el entreno en voz alta, con cronómetro y avisos de postura, y te dice cuándo toca subir de nivel.', shots: ['las rutinas, con El Titán', 'un ejercicio con tiempo y el consejo de El Titán'] },
   },
   {
     id: 'heladero-loco',
@@ -31,6 +34,7 @@ window.RV_PROJECTS = [
     color: '#8fe0c4',
     langs: 'ES CA EN',
     shots: ['the freezer with three tubs', 'a tub being filled, with its macros'],
+    es: { blurb: 'Una espiral de helado con gafotas te ayuda a montar tarrinas de helado proteico para la Ninja CREAMi, cuenta los macros y aprende contigo qué mezcla funciona.', shots: ['el congelador con tres tarrinas', 'una tarrina a medio llenar, con sus macros'] },
   },
   {
     id: 'laboratorio-mellis',
@@ -40,6 +44,7 @@ window.RV_PROJECTS = [
     color: '#ffb3d9',
     langs: 'CA ES EN',
     shots: ['the lab with the twins', 'a subtraction in the Potion Lab'],
+    es: { host: 'Las mellis', blurb: 'Juegos para aprender a los 7 años, presentados por dos científicas mellizas que leen cada pantalla en voz alta. Trece juegos, trece lecciones y una sala de trofeos por llenar.', shots: ['el laboratorio con las mellis', 'una resta en el Laboratorio de Pociones'] },
   },
   {
     id: 'economics-game',
@@ -49,6 +54,7 @@ window.RV_PROJECTS = [
     color: '#f5ecd9',
     langs: 'ES CA EN',
     shots: ['the hub with Duro', 'a question, with the market’s vote'],
+    es: { blurb: 'Duro, una moneda con opiniones, presenta un concurso de economía para adultos. Lee cada pregunta en voz alta y el premio se dobla hasta que te plantas.', shots: ['el inicio, con Duro', 'una pregunta, con el voto del mercado'] },
   },
   {
     id: 'bitacora',
@@ -58,6 +64,7 @@ window.RV_PROJECTS = [
     color: '#7a2e1d',
     langs: 'ES CA EN',
     shots: ['the first page with Sello and what is next', 'the example trip to Morocco, day by day'],
+    es: { blurb: 'Sello, un sello de caucho, guarda tus vuelos, trenes y alojamientos en el móvil, sin conexión, y sella cada parada. Comparte un diario con un enlace, sin cuentas.', shots: ['la primera página, con Sello y lo que viene ahora', 'el viaje de ejemplo a Marruecos, día a día'] },
   },
   {
     id: 'school-menu',
@@ -67,6 +74,7 @@ window.RV_PROJECTS = [
     color: '#178a78',
     langs: 'CA ES EN',
     shots: ['today’s lunch, with Gus', 'the day’s menu as a share card'],
+    es: { blurb: 'Gus, una ollita cocinera, sirve el menú del cole de hoy y una idea de cena para acompañarlo, lo lee en voz alta y lo manda al chat de la familia.', shots: ['la comida de hoy, con Gus', 'el menú del día como tarjeta para compartir'] },
   },
   {
     id: 'cami-a-lluc',
@@ -76,5 +84,6 @@ window.RV_PROJECTS = [
     color: '#0b1437',
     langs: 'ES CA EN',
     shots: ['Llum half-way along the night route, in Binissalem', 'the Pasagüell, with five towns stamped'],
+    es: { blurb: 'Llum, una luna caminante con botitas, te entrena para la marcha nocturna de Palma a Lluc: tu caminata más larga la mueve por la ruta real, y cada pueblo que pisa estampa un sello.', shots: ['Llum a media ruta nocturna, en Binissalem', 'el Pasagüell, con cinco pueblos sellados'] },
   },
 ];

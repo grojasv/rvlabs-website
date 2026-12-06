@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://rvlabs.app/">
   <meta property="og:title" content="RV Labs">
   <meta property="og:description" content="Small apps with big mascots, made in Mallorca.">
-  <meta property="og:image" content="https://rvlabs.app/assets/og.png?v=5">
+  <meta property="og:image" content="https://rvlabs.app/assets/og.png?v=6">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The RV Labs site: a blue DOS screen with Bolo, Duro and Gus">
@@ -30,20 +30,22 @@
       if (theme) d.dataset.theme = theme;
       if (get(localStorage, 'rvlabs.crt') === 'off') d.dataset.crt = 'off';
       var forced = /[?&]intro\b/.test(location.search);
+      // Spanish for Spanish browsers, English for everyone else; ?lang=es or ?lang=en forces one. There is no selector on purpose.
+      var asked = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
+      if (/^es/i.test(asked || navigator.language || '')) d.lang = 'es';
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!calm && (forced || !get(sessionStorage, 'rvlabs.intro'))) d.classList.add('boot');
     })();
   </script>
 </head>
 <body>
-  <div id="boot" class="boot-screen" aria-hidden="true"><pre id="bootText"></pre><p class="boot-skip">tap or press any key to skip</p></div>
+  <div id="boot" class="boot-screen" aria-hidden="true"><pre id="bootText"></pre><p class="boot-skip" data-t="skip">tap or press any key to skip</p></div>
 
   <header class="bar" role="navigation" aria-label="Menu">
     <span aria-hidden="true">≡</span>
-    <a href="#projects"><b>P</b>rojects</a>
-    <a href="#about"><b>A</b>bout</a>
-    <a href="https://github.com/grojasv"><b>G</b>itHub</a>
-    <a href="#contact"><b>M</b>ail</a>
+    <a href="#projects" data-t="mProjects"><b>P</b>rojects</a>
+    <a href="#about" data-t="mAbout"><b>A</b>bout</a>
+    <a href="#contact" data-t="mMail"><b>M</b>ail</a>
     <span class="clock" id="clock" aria-hidden="true"></span>
   </header>
 
@@ -52,13 +54,13 @@
       <h2 class="win-title" aria-hidden="true">═ RVLABS.EXE ═</h2>
       <h1 id="heroTitle" class="sr">RV Labs</h1>
       <pre class="logo" id="logo" aria-hidden="true"></pre>
-      <p class="tag">Small apps. Big mascots. Made in Mallorca.</p>
+      <p class="tag" data-t="tag">Small apps. Big mascots. Made in Mallorca.</p>
       <p class="prompt"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="typed"></span><span class="cur" aria-hidden="true"></span></p>
       <div class="parade" id="parade" role="group" aria-label="The mascots"></div>
     </section>
 
     <section class="win" id="projects" aria-labelledby="projectsTitle">
-      <h2 class="win-title" id="projectsTitle">═ PROJECTS ═<span id="count"></span> ═</h2>
+      <h2 class="win-title" id="projectsTitle"><span data-t="wProjects">═ PROJECTS ═</span><span id="count"></span> ═</h2>
       <div class="split">
         <ul class="files" id="files" role="listbox" aria-label="Projects"></ul>
         <div class="panes" id="panes"></div>
@@ -67,15 +69,15 @@
     </section>
 
     <section class="win" id="about" aria-labelledby="aboutTitle">
-      <h2 class="win-title" id="aboutTitle">═ ABOUT.TXT ═</h2>
-      <p>Hola! I'm Guille. I build small apps for the people around me, from Mallorca.</p>
-      <p>Every one gets a mascot with its own voice and jingle, three languages and no build step. Each one installs on your phone and works offline, makes share cards and backs up your data, and the mascots dress up for the holidays. All the code is public.</p>
+      <h2 class="win-title" id="aboutTitle" data-t="wAbout">═ ABOUT.TXT ═</h2>
+      <p data-t="about1">Hola! I'm Guille. I build small apps for the people around me, from Mallorca.</p>
+      <p data-t="about2">Every one gets a mascot with its own voice and jingle, three languages and no build step. Each one installs on your phone and works offline, makes share cards and backs up your data, and the mascots dress up for the holidays. All the code is public.</p>
       <p class="actions"><a class="btn" href="https://github.com/grojasv">► github.com/grojasv</a></p>
     </section>
 
     <section class="win" id="contact" aria-labelledby="contactTitle">
-      <h2 class="win-title" id="contactTitle">═ POSTCARD.EXE ═</h2>
-      <p>Found a bug, want an app, or just saying hola? Send a postcard to Mallorca.</p>
+      <h2 class="win-title" id="contactTitle" data-t="wContact">═ POSTCARD.EXE ═</h2>
+      <p data-t="contact">Found a bug, want an app, or just saying hola? Send a postcard to Mallorca.</p>
       <div class="post" id="post">
         <div class="card" id="card">
           <p class="card-note" id="note">Hola Guille! I have an idea for an app…</p>
@@ -91,16 +93,16 @@
           <g class="mb-flag"><rect x="22" y="5" width="2" height="10"/><rect x="24" y="5" width="5" height="4"/></g>
         </svg>
       </div>
-      <p class="actions"><a class="btn" id="sendBtn" href="mailto:info@rvlabs.app?subject=Hola%20RV%20Labs">► Send a postcard</a><button type="button" class="btn alt" id="copyBtn">Copy address</button></p>
+      <p class="actions"><a class="btn" id="sendBtn" href="mailto:info@rvlabs.app?subject=Hola%20RV%20Labs" data-t="send">► Send a postcard</a><button type="button" class="btn alt" id="copyBtn" data-t="copy">Copy address</button></p>
       <p class="prompt post-log"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="postLog" role="status">mail info@rvlabs.app</span></p>
     </section>
   </main>
 
   <footer class="status" aria-label="Shortcuts">
-    <span class="keys"><b id="numKeys">1-9</b> Select</span>
-    <span class="keys"><b>↑↓</b> Browse</span>
-    <span class="keys"><b>Enter</b> Play</span>
-    <button type="button" id="themeBtn"><b>T</b> Theme: <span id="themeName"></span></button>
+    <span class="keys"><b id="numKeys">1-9</b> <span data-t="kSelect">Select</span></span>
+    <span class="keys"><b>↑↓</b> <span data-t="kBrowse">Browse</span></span>
+    <span class="keys"><b>Enter</b> <span data-t="kPlay">Play</span></span>
+    <button type="button" id="themeBtn"><b>T</b> <span data-t="kTheme">Theme</span>: <span id="themeName"></span></button>
     <button type="button" id="crtBtn"><b>C</b> CRT <span id="crtName"></span></button>
   </footer>
 

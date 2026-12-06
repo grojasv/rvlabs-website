@@ -141,5 +141,17 @@ for (const extra of [1, 3]) {
   ok((await p.locator('.pane.on h3').textContent()) === [...projects.map((x) => x.name), ...Array.from({ length: extra }, (_, k) => `Fake ${k}`)][Math.min(n, 9) - 1], `${n} projects: the last number key reaches its project`);
   await p.screenshot({ path: join(out, `projects-${n}.png`), fullPage: true });
 }
+// ---------- language: Spanish for Spanish browsers, English for all the others, and no selector ----------
+ok(await p.evaluate(() => !document.querySelector('.bar a[href*="github.com"]') && !!document.querySelector('#about a[href*="github.com"]')), 'GitHub is in About, not in the menu');
+for (const [locale, es] of [['es-ES', true], ['es-MX', true], ['ca-ES', false], ['de-DE', false], ['en-US', false]]) {
+  const q = await page(360, 640, { locale }); await q.goto(U + '?x'); await q.waitForTimeout(3600);
+  const t = await q.evaluate(() => ({ lang: document.documentElement.lang, tag: document.querySelector('.tag').textContent, menu: document.querySelector('.bar a').textContent, count: document.getElementById('count').textContent, blurb: document.querySelector('.pane.on .blurb').textContent, play: document.querySelector('.pane.on .btn').textContent, send: document.getElementById('sendBtn').textContent, wide: document.documentElement.scrollWidth > innerWidth, left: [...document.querySelectorAll('[data-t]')].filter((e) => !e.textContent.trim()).length }));
+  ok(es ? t.lang === 'es' && /Mascotas grandes/.test(t.tag) && t.menu === 'Proyectos' && /archivo/.test(t.count) && /pádel/.test(t.blurb) && /Abrir/.test(t.play) && /postal/.test(t.send)
+    : t.lang === 'en' && /Big mascots/.test(t.tag) && t.menu === 'Projects' && /file/.test(t.count) && /padel match/.test(t.blurb) && /Play/.test(t.play) && /postcard/.test(t.send), `${locale}: the page is in ${es ? 'Spanish' : 'English'}`);
+  ok(!t.wide && t.left === 0, `${locale}: no sideways scroll at 360px and no empty text`);
+  if (locale === 'es-ES') { await q.screenshot({ path: join(out, 'es-360.png'), fullPage: true }); const m = await q.evaluate(() => RV_PROJECTS.filter((x) => !x.es || !x.es.blurb || x.es.blurb.length > 180 || (x.es.shots || []).length !== 2).map((x) => x.id)); ok(m.length === 0, `every project has its Spanish blurb (180 characters at most) and shots ${m}`); }
+  await q.context().close();
+}
+{ const q = await page(1280, 800, { locale: 'es-ES' }); await q.goto(U + '?lang=en'); await q.waitForTimeout(600); ok(await q.evaluate(() => document.documentElement.lang) === 'en', '?lang=en forces English on a Spanish browser'); await q.goto(U + '?lang=es'); await q.waitForTimeout(3600); await q.screenshot({ path: join(out, 'es-desktop.png'), fullPage: true }); await q.context().close(); }
 ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await br.close(); server.close();

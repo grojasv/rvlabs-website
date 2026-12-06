@@ -11,6 +11,50 @@
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
+
+  // ---------- language: Spanish for Spanish browsers, English for everyone else (the head script decided; no selector) ----------
+  const ES = root.lang === 'es';
+  const T = ES ? {
+    skip: 'toca o pulsa cualquier tecla para saltar',
+    mProjects: '<b>P</b>royectos', mAbout: '<b>A</b>cerca', mMail: '<b>M</b>ail',
+    tag: 'Apps pequeñas. Mascotas grandes. Hechas en Mallorca.',
+    wProjects: '═ PROYECTOS ═', wAbout: '═ ACERCA.TXT ═', wContact: '═ POSTAL.EXE ═',
+    about1: '¡Hola! Soy Guille. Hago apps pequeñas para la gente que tengo cerca, desde Mallorca.',
+    about2: 'Cada una tiene su mascota, con voz y sintonía propias, tres idiomas y ni un solo paso de build. Todas se instalan en el móvil y funcionan sin conexión, hacen tarjetas para compartir y guardan copia de tus datos, y las mascotas se disfrazan en las fiestas. Todo el código es público.',
+    contact: '¿Has pillado un bug, quieres una app o solo pasabas a saludar? Manda una postal a Mallorca.',
+    send: '► Mandar una postal', copy: 'Copiar dirección',
+    kSelect: 'Elegir', kBrowse: 'Moverse', kPlay: 'Abrir', kTheme: 'Tema',
+    title: 'RV Labs · apps pequeñas con mascotas grandes',
+    description: 'RV Labs: apps pequeñas con mascotas grandes, hechas en Mallorca por Guille.',
+    files: (n) => ` ${n} archivo(s)`, host: 'Presenta', play: '► Abrir', source: 'Código',
+    jumps: (h) => `${h} salta`, from: (h, n) => `${h}, de ${n}`, phone: (n, alt) => `${n} en un móvil: ${alt}`, screen: 'pantalla',
+    labels: { Menu: 'Menú', 'The mascots': 'Las mascotas', Projects: 'Proyectos', Shortcuts: 'Atajos' },
+    themes: ['Azul turbo', 'Ámbar', 'Fósforo', 'C64', 'Papel'], on: 'sí', off: 'no',
+    notes: ['¡Hola, Guille! Tengo una idea para una app…', '¡Hola! Creo que he pillado un bug…', '¡Hola desde lejos! Me encantan las mascotas.', '¡Hola! ¿Bolo también me cuenta los puntos a mí?'],
+    sending: 'send postal.txt', sent: (m) => `1 postal(es) enviada(s) a ${m}. Abriendo tu correo…`,
+    copied: (m) => `${m} copiada al portapapeles`, address: (m) => `la dirección es ${m}`,
+    boot: (n) => ['RVLABS BIOS v2.0', '', 'Test de memoria ....... 640K OK', `Mascotas encontradas .. ${n}`, 'Paso de build ........ ninguno', 'Sentido del humor .... OK', '', 'C:\\> rvlabs.exe'],
+    locale: 'es-ES',
+  } : {
+    files: (n) => ` ${n} file(s)`, host: 'Host', play: '► Play', source: 'Source',
+    jumps: (h) => `${h} jumps`, from: (h, n) => `${h}, from ${n}`, phone: (n, alt) => `${n} on a phone: ${alt}`, screen: 'screen',
+    themes: ['Turbo blue', 'Amber', 'Phosphor', 'C64', 'Paper'], on: 'on', off: 'off',
+    notes: ['Hola Guille! I have an idea for an app…', 'Hola! I think I found a bug…', 'Hola from far away! Love the mascots.', 'Hola! Can Bolo count my points too?'],
+    sending: 'send postcard.txt', sent: (m) => `1 postcard(s) sent to ${m}. Opening your mail app…`,
+    copied: (m) => `copied ${m} to the clipboard`, address: (m) => `the address is ${m}`,
+    boot: (n) => ['RVLABS BIOS v2.0', '', 'Memory test .......... 640K OK', `Mascots found ........ ${n}`, 'Build step ........... none', 'Sense of humour ...... OK', '', 'C:\\> rvlabs.exe'],
+    locale: 'en-GB',
+  };
+  if (ES) {
+    // The English is in the page itself (it is what a visitor without JavaScript reads); Spanish replaces it here.
+    document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = T[el.dataset.t]; });
+    document.querySelectorAll('[aria-label]').forEach((el) => { const l = T.labels[el.getAttribute('aria-label')]; if (l) el.setAttribute('aria-label', l); });
+    document.title = T.title;
+    document.querySelector('meta[name="description"]').content = T.description;
+  }
+  // A project's Spanish lives next to its English, in projects.js: { es: { blurb, shots, host } }.
+  const loc = (p, k) => (ES && p.es && p.es[k]) || p[k];
+
   const live = (p) => `https://grojasv.github.io/${p.id}/`;
   const source = (p) => `https://github.com/grojasv/${p.id}`;
   const mascot = (p) => `assets/mascots/${p.id}.svg`;
@@ -30,7 +74,7 @@
   // ---------- projects: a file list on the left, one pane per project on the right ----------
   const files = $('files'), panes = $('panes'), parade = $('parade');
   files.style.setProperty('--digits', String(P.length).length); // 10 and up line up with 1-9
-  $('count').textContent = ` ${P.length} file(s)`;
+  $('count').textContent = T.files(P.length);
   // The number keys reach the first nine projects; the hint in the status bar says so, however many there are.
   const keys = Math.min(P.length, 9);
   $('numKeys').textContent = keys > 1 ? `1-${keys}` : '1';
@@ -49,19 +93,19 @@
     const shots = [1, 2].map((n) => {
       const wide = p.wide && p.wide[n - 1];
       const [w, h] = wide ? [1099, 508] : [508, 1099];
-      const alt = (p.shots && p.shots[n - 1]) || `screen ${n}`;
-      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${p.name} on a phone: ${alt}" width="${w}" height="${h}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
+      const alt = (loc(p, 'shots') || [])[n - 1] || `${T.screen} ${n}`;
+      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${T.phone(p.name, alt)}" width="${w}" height="${h}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
     }).join('');
     pane.innerHTML = `
       <div class="pane-top">
-        <button type="button" class="tile" aria-label="${p.host} jumps"><img src="${mascot(p)}" alt=""></button>
+        <button type="button" class="tile" aria-label="${T.jumps(loc(p, 'host'))}"><img src="${mascot(p)}" alt=""></button>
         <div>
           <h3>${p.name}</h3>
-          <p class="host">Host: ${p.host}<span class="langs">${p.langs}</span></p>
+          <p class="host">${T.host}: ${loc(p, 'host')}<span class="langs">${p.langs}</span></p>
         </div>
       </div>
-      <p class="blurb">${p.blurb}</p>
-      <p class="actions"><a class="btn" href="${live(p)}">► Play</a><a class="btn alt" href="${source(p)}">Source</a></p>
+      <p class="blurb">${loc(p, 'blurb')}</p>
+      <p class="actions"><a class="btn" href="${live(p)}">${T.play}</a><a class="btn alt" href="${source(p)}">${T.source}</a></p>
       <figure class="shots">${shots}</figure>`;
     panes.append(pane);
 
@@ -69,7 +113,7 @@
     b.type = 'button';
     b.dataset.i = i;
     b.style.setProperty('--d', `${-i * 0.18}s`);
-    b.setAttribute('aria-label', `${p.host}, from ${p.name}`);
+    b.setAttribute('aria-label', T.from(loc(p, 'host'), p.name));
     b.innerHTML = `<img src="${mascot(p)}" alt="">`;
     parade.append(b);
   });
@@ -97,7 +141,7 @@
   select(0);
 
   // ---------- themes and the CRT switch ----------
-  const THEMES = [['turbo', 'Turbo blue'], ['amber', 'Amber'], ['phosphor', 'Phosphor'], ['c64', 'C64'], ['paper', 'Paper']];
+  const THEMES = ['turbo', 'amber', 'phosphor', 'c64', 'paper'].map((id, i) => [id, T.themes[i]]);
   function setTheme(id) {
     const t = THEMES.find((x) => x[0] === id) || THEMES[0];
     root.dataset.theme = t[0];
@@ -108,7 +152,7 @@
   const nextTheme = () => setTheme(THEMES[(THEMES.findIndex((x) => x[0] === root.dataset.theme) + 1) % THEMES.length][0]);
   function setCrt(on) {
     if (on) delete root.dataset.crt; else root.dataset.crt = 'off';
-    $('crtName').textContent = on ? 'on' : 'off';
+    $('crtName').textContent = on ? T.on : T.off;
     store.set('rvlabs.crt', on ? 'on' : 'off');
   }
   const toggleCrt = () => setCrt(root.dataset.crt === 'off');
@@ -119,7 +163,7 @@
 
   // ---------- contact: the postcard gets its postmark, flies into the mailbox, then the mail app opens ----------
   const MAIL = 'info@rvlabs.app';
-  const NOTES = ['Hola Guille! I have an idea for an app…', 'Hola! I think I found a bug…', 'Hola from far away! Love the mascots.', 'Hola! Can Bolo count my points too?'];
+  const NOTES = T.notes;
   const post = $('post'), card = $('card'), postLog = $('postLog');
   let sent = 0, busy = false, face = -1;
   // Every new card carries a mascot picked at random for its stamp (never the same one twice in a row) and the next note.
@@ -133,7 +177,7 @@
     $('note').textContent = NOTES[sent % NOTES.length];
   }
   freshCard();
-  $('postmark').innerHTML = `MALLORCA<br>${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase()}<br>★`;
+  $('postmark').innerHTML = `MALLORCA<br>${new Date().toLocaleDateString(T.locale, { day: '2-digit', month: 'short' }).toUpperCase().replace('.', '')}<br>★`;
   function send(e) {
     const href = $('sendBtn').href;
     if (calm) { if (!e.target.closest('a')) location.href = href; return; } // no show: the link just works
@@ -144,11 +188,11 @@
     card.style.setProperty('--dx', `${Math.round(to.left + to.width / 2 - from.left - from.width / 2)}px`);
     card.style.setProperty('--dy', `${Math.round(to.top + to.height / 2 - from.top - from.height / 2)}px`);
     post.classList.add('stamped');
-    postLog.textContent = 'send postcard.txt';
+    postLog.textContent = T.sending;
     setTimeout(() => post.classList.add('flying'), 500);
     setTimeout(() => {
       post.classList.add('sent');
-      postLog.textContent = `1 postcard(s) sent to ${MAIL}. Opening your mail app…`;
+      postLog.textContent = T.sent(MAIL);
       location.href = href;
     }, 1400);
     setTimeout(() => {
@@ -163,8 +207,8 @@
   card.addEventListener('click', send);
   card.addEventListener('animationend', (e) => { if (e.target === card) card.classList.remove('fresh'); });
   $('copyBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(MAIL); postLog.textContent = `copied ${MAIL} to the clipboard`; }
-    catch { postLog.textContent = `the address is ${MAIL}`; }
+    try { await navigator.clipboard.writeText(MAIL); postLog.textContent = T.copied(MAIL); }
+    catch { postLog.textContent = T.address(MAIL); }
   });
 
   // ---------- clock ----------
@@ -190,14 +234,7 @@
   }
 
   // ---------- boot screen ----------
-  const BOOT = [
-    'RVLABS BIOS v2.0', '',
-    'Memory test .......... 640K OK',
-    `Mascots found ........ ${P.length}`,
-    'Build step ........... none',
-    'Sense of humour ...... OK', '',
-    'C:\\> rvlabs.exe',
-  ];
+  const BOOT = T.boot(P.length);
   function boot() {
     if (!root.classList.contains('boot')) { type(); return; }
     try { sessionStorage.setItem('rvlabs.intro', '1'); } catch { /* private mode */ }
@@ -238,7 +275,6 @@
     else if (key === 'c') toggleCrt();
     else if (key === 'p') $('projects').scrollIntoView();
     else if (key === 'a') $('about').scrollIntoView();
-    else if (key === 'g') location.href = 'https://github.com/grojasv';
     else if (key === 'm') $('contact').scrollIntoView();
   });
 

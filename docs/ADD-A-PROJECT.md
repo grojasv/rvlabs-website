@@ -17,6 +17,8 @@ Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google
    one or two short sentences (180 characters at most): who the mascot is, what the app does, and the one thing a visitor
    would want to know. Not a feature list.
 
+   Add `es: { blurb, shots }` too (and `host` when the name changes, like `Las mellis`): Spanish browsers get the page in Spanish,
+   everyone else in English, with no selector (`?lang=es` and `?lang=en` force one, for checking). Same length limit, same informal tone.
 2. **The mascot.** Copy the app's `docs/mascot.svg` to `assets/mascots/<id>.svg`. It is the drawing on the project's tile and
    in the parade; it must be the same drawing the live app shows.
 

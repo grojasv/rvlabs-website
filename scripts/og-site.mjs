@@ -39,7 +39,7 @@ pre{font-family:Menlo,monospace;font-size:20.5px;line-height:1.05;color:#fefe54;
 .st b{color:#a80000;font-weight:400}
 .crt{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.35) 100%)}
 </style><div id="c">
-<div class="bar"><span>≡</span><span><b>P</b>rojects</span><span><b>A</b>bout</span><span><b>G</b>itHub</span><span class="r">rvlabs.app</span></div>
+<div class="bar"><span>≡</span><span><b>P</b>rojects</span><span><b>A</b>bout</span><span><b>M</b>ail</span><span class="r">rvlabs.app</span></div>
 <div class="win"><div class="t">═ RVLABS.EXE ═</div><pre>${logo}</pre>
 <p class="tag">Small apps. Big mascots.</p><p class="p">C:\\RVLABS&gt; dir /projects<span class="cur"></span></p>
 <div class="m">${mascots}</div></div>
