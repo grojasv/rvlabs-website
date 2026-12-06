@@ -9,8 +9,8 @@ const server = createServer(async (q, r) => { const p = normalize(decodeURICompo
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const U = `http://127.0.0.1:${server.address().port}/`;
 const br = await chromium.launch({ channel: 'chrome' });
-const errs = [];
-async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => errs.push('failed ' + r.url())); return p; }
+const errs = [], mails = []; // headless Chrome has no mail app: a mailto it could not open is the proof one was asked for
+async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => r.url().startsWith('mailto:') ? mails.push(r.url()) : errs.push('failed ' + r.url())); return p; }
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 let p = await page(1280, 800);
 await p.goto(U); await p.waitForTimeout(500);
@@ -100,6 +100,19 @@ ok(low.length === 0, 'every theme reads at 4.5:1 or more' + (low.length ? `: ${l
 // ---------- focus can be seen on the bars ----------
 await p.keyboard.press('Tab');
 ok(await p.evaluate(() => { const e = document.activeElement, cs = getComputedStyle(e); return e.closest('.bar') && cs.outlineStyle !== 'none' && cs.backgroundColor !== getComputedStyle(e.parentElement).backgroundColor; }), 'a focused menu link is inverted and outlined');
+// ---------- the postcard: postmark, flight into the mailbox, then the mail app ----------
+await p.evaluate(() => { window.__clicks = 0; document.getElementById('sendBtn').addEventListener('click', (e) => { window.__prevented = e.defaultPrevented; }); });
+const stamp0 = await p.locator('#stampImg').getAttribute('src');
+await p.locator('#sendBtn').click(); await p.waitForTimeout(200);
+ok(await p.locator('#post.stamped').count() === 1 && await p.evaluate(() => window.__prevented), 'Send a postcard stamps the card before any mail opens');
+await p.screenshot({ path: join(out, 'postcard-stamped.png') });
+await p.waitForTimeout(1500);
+ok(await p.locator('#post.sent').count() === 1 && /sent to info@rvlabs\.app/.test(await p.locator('#postLog').textContent()), 'the card flies off and the prompt says it was sent');
+await p.screenshot({ path: join(out, 'postcard-sent.png') });
+await p.waitForTimeout(2200);
+ok(await p.locator('#post.sent').count() === 0 && (await p.locator('#stampImg').getAttribute('src')) !== stamp0, 'a fresh card arrives with another mascot on its stamp');
+ok((await p.locator('#sendBtn').getAttribute('href')).startsWith('mailto:info@rvlabs.app') && mails.length === 1 && mails[0].startsWith('mailto:info@rvlabs.app'), 'the button is a plain mailto link, opened once after the show');
+await p.screenshot({ path: join(out, 'postcard.png') });
 // ---------- no JavaScript, print ----------
 p = await page(390, 844, { javaScriptEnabled: false });
 await p.goto(U); await p.waitForTimeout(300);

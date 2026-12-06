@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <noscript><style>.status, .parade, .split { display: none; }</style></noscript>
+  <noscript><style>.status, .parade, .split, #copyBtn { display: none; }</style></noscript>
   <script>
     // Decided before the first paint, so the page never flashes the wrong theme or skips the boot screen.
     (function () {
@@ -43,6 +43,7 @@
     <a href="#projects"><b>P</b>rojects</a>
     <a href="#about"><b>A</b>bout</a>
     <a href="https://github.com/grojasv"><b>G</b>itHub</a>
+    <a href="#contact"><b>M</b>ail</a>
     <span class="clock" id="clock" aria-hidden="true"></span>
   </header>
 
@@ -70,6 +71,28 @@
       <p>Hola! I'm Guille. I build small apps for the people around me, from Mallorca.</p>
       <p>Every one gets a mascot with its own voice and jingle, three languages and no build step. Each one installs on your phone and works offline, makes share cards and backs up your data, and the mascots dress up for the holidays. All the code is public.</p>
       <p class="actions"><a class="btn" href="https://github.com/grojasv">► github.com/grojasv</a></p>
+    </section>
+
+    <section class="win" id="contact" aria-labelledby="contactTitle">
+      <h2 class="win-title" id="contactTitle">═ POSTCARD.EXE ═</h2>
+      <p>Found a bug, want an app, or just saying hola? Send a postcard to Mallorca.</p>
+      <div class="post" id="post">
+        <div class="card" id="card">
+          <p class="card-note" id="note">Hola Guille! I have an idea for an app…</p>
+          <p class="card-addr"><span>info@rvlabs.app</span><span>RV Labs</span><span>Mallorca</span></p>
+          <span class="stamp" aria-hidden="true"><img id="stampImg" src="assets/mascots/padel-score.svg" alt=""></span>
+          <span class="postmark" id="postmark" aria-hidden="true">MALLORCA<br>★</span>
+        </div>
+        <svg class="mailbox" viewBox="0 0 36 30" width="108" height="90" aria-hidden="true" shape-rendering="crispEdges">
+          <rect class="mb-pole" x="10" y="18" width="4" height="12"/>
+          <rect class="mb-body" x="4" y="4" width="16" height="2"/>
+          <rect class="mb-body" x="2" y="6" width="20" height="12"/>
+          <rect class="mb-slot" id="slot" x="5" y="9" width="14" height="2"/>
+          <g class="mb-flag"><rect x="22" y="5" width="2" height="10"/><rect x="24" y="5" width="5" height="4"/></g>
+        </svg>
+      </div>
+      <p class="actions"><a class="btn" id="sendBtn" href="mailto:info@rvlabs.app?subject=Hola%20RV%20Labs">► Send a postcard</a><button type="button" class="btn alt" id="copyBtn">Copy address</button></p>
+      <p class="prompt post-log"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="postLog" role="status">mail info@rvlabs.app</span></p>
     </section>
   </main>
 

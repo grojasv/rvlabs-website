@@ -1,5 +1,5 @@
 // RV Labs: the page logic. Builds the project list from projects.js, then adds the boot screen,
-// the typed prompt, keyboard shortcuts, themes, the CRT switch and one easter egg.
+// the typed prompt, keyboard shortcuts, themes, the CRT switch, the postcard and one easter egg.
 (function () {
   'use strict';
 
@@ -117,13 +117,63 @@
   setTheme(root.dataset.theme);
   setCrt(root.dataset.crt !== 'off');
 
+  // ---------- contact: the postcard gets its postmark, flies into the mailbox, then the mail app opens ----------
+  const MAIL = 'info@rvlabs.app';
+  const NOTES = ['Hola Guille! I have an idea for an app…', 'Hola! I think I found a bug…', 'Hola from far away! Love the mascots.', 'Hola! Can Bolo count my points too?'];
+  const post = $('post'), card = $('card'), postLog = $('postLog');
+  let sent = 0, busy = false, face = -1;
+  // Every new card carries a mascot picked at random for its stamp (never the same one twice in a row) and the next note.
+  function freshCard() {
+    let i = Math.floor(Math.random() * P.length);
+    if (i === face) i = (i + 1) % P.length;
+    face = i;
+    const p = P[i];
+    card.style.setProperty('--c', p.color);
+    $('stampImg').src = mascot(p);
+    $('note').textContent = NOTES[sent % NOTES.length];
+  }
+  freshCard();
+  $('postmark').innerHTML = `MALLORCA<br>${new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase()}<br>★`;
+  function send(e) {
+    const href = $('sendBtn').href;
+    if (calm) { if (!e.target.closest('a')) location.href = href; return; } // no show: the link just works
+    e.preventDefault();
+    if (busy) return;
+    busy = true;
+    const from = card.getBoundingClientRect(), to = $('slot').getBoundingClientRect();
+    card.style.setProperty('--dx', `${Math.round(to.left + to.width / 2 - from.left - from.width / 2)}px`);
+    card.style.setProperty('--dy', `${Math.round(to.top + to.height / 2 - from.top - from.height / 2)}px`);
+    post.classList.add('stamped');
+    postLog.textContent = 'send postcard.txt';
+    setTimeout(() => post.classList.add('flying'), 500);
+    setTimeout(() => {
+      post.classList.add('sent');
+      postLog.textContent = `1 postcard(s) sent to ${MAIL}. Opening your mail app…`;
+      location.href = href;
+    }, 1400);
+    setTimeout(() => {
+      sent++;
+      freshCard();
+      post.classList.remove('stamped', 'flying', 'sent');
+      card.classList.add('fresh');
+      busy = false;
+    }, 3400);
+  }
+  $('sendBtn').addEventListener('click', send);
+  card.addEventListener('click', send);
+  card.addEventListener('animationend', (e) => { if (e.target === card) card.classList.remove('fresh'); });
+  $('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(MAIL); postLog.textContent = `copied ${MAIL} to the clipboard`; }
+    catch { postLog.textContent = `the address is ${MAIL}`; }
+  });
+
   // ---------- clock ----------
   const tick = () => { $('clock').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
   tick();
   setInterval(tick, 20000);
 
   // ---------- typed prompt ----------
-  const COMMANDS = ['dir /projects', 'run padel-score.app', 'type about.txt', 'theme /next', 'mascots /party'];
+  const COMMANDS = ['dir /projects', 'run padel-score.app', 'type about.txt', 'theme /next', 'mail info@rvlabs.app', 'mascots /party'];
   const typed = $('typed');
   function type() {
     if (calm) { typed.textContent = COMMANDS[0]; return; }
@@ -189,6 +239,7 @@
     else if (key === 'p') $('projects').scrollIntoView();
     else if (key === 'a') $('about').scrollIntoView();
     else if (key === 'g') location.href = 'https://github.com/grojasv';
+    else if (key === 'm') $('contact').scrollIntoView();
   });
 
   // ---------- the party: it rains mascots ----------
