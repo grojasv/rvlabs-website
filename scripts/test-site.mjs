@@ -110,7 +110,7 @@ await p.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1'));
 await p.goto(U); await p.emulateMedia({ media: 'print' }); await p.waitForTimeout(300);
 ok((await p.locator('.pane:visible').count()) === projects.length && !(await p.locator('.bar').isVisible()), 'print shows every project and no bars');
 await p.screenshot({ path: join(out, 'print.png'), fullPage: true });
-// ---------- an eighth (and a tenth) project needs nothing but its entry and images ----------
+// ---------- one (and three) more projects need nothing but their entries and images ----------
 for (const extra of [1, 3]) {
   p = await page(360, 640, { hasTouch: true, isMobile: true });
   await p.route('**/projects.js', async (r) => {
@@ -125,7 +125,7 @@ for (const extra of [1, 3]) {
   ok((await p.locator('#count').textContent()).trim() === `${n} file(s)` && (await p.locator('#numKeys').textContent()) === `1-${Math.min(n, 9)}`, `${n} projects: the count and the number-key hint follow`);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${n} projects: no sideways scroll at 360px`);
   await p.keyboard.press(String(Math.min(n, 9))); await p.waitForTimeout(300);
-  ok((await p.locator('.pane.on h3').textContent()) === (n <= 9 ? `Fake ${extra - 1}` : 'Fake 1'), `${n} projects: the last number key reaches its project`);
+  ok((await p.locator('.pane.on h3').textContent()) === [...projects.map((x) => x.name), ...Array.from({ length: extra }, (_, k) => `Fake ${k}`)][Math.min(n, 9) - 1], `${n} projects: the last number key reaches its project`);
   await p.screenshot({ path: join(out, `projects-${n}.png`), fullPage: true });
 }
 ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));

@@ -115,6 +115,21 @@ const RECIPES = {
       },
     ],
   },
+  'cami-a-lluc': {
+    // Two months of training up to DAY: the longest walk (21 km) has Llum in
+    // Binissalem, mid-way to Lluc, with five towns stamped. Values as the app saves them (JSON).
+    store: Object.fromEntries(Object.entries({
+      lang: 'en', mute: true, since: '2026-10-04', walkId: 13,
+      walks: [['2026-10-10', 5], ['2026-10-17', 9], ['2026-10-24', 7], ['2026-10-31', 14], ['2026-11-07', 10], ['2026-11-11', 5],
+        ['2026-11-14', 17.5], ['2026-11-18', 6], ['2026-11-21', 21], ['2026-11-25', 8], ['2026-11-26', 6], ['2026-11-28', 12], ['2026-12-01', 7]]
+        .map(([d, km], i) => ({ id: i + 1, d, km })),
+      stamps: { pontdinca: '2026-10-17', figueral: '2026-10-17', santamaria: '2026-10-31', consell: '2026-11-14', binissalem: '2026-11-21' },
+    }).map(([k, v]) => [`cami-a-lluc.${k}`, JSON.stringify(v)])),
+    shots: [
+      async (p, url) => { await seen(p, url); await p.goto(`${url}?season=none#/`); await p.locator('#logBtn').waitFor(); await p.waitForTimeout(1500); },
+      async (p, url) => { await seen(p, url); await p.goto(`${url}?season=none#/pass`); await p.locator('.pass-stamps').waitFor(); await p.waitForTimeout(1500); },
+    ],
+  },
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RECIPES);

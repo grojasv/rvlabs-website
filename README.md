@@ -23,6 +23,7 @@
 | <img src="assets/mascots/economics-game.svg" width="48" alt=""> | [economics-game](https://github.com/grojasv/economics-game) | An economics quiz show for adults, hosted by Duro, a coin with opinions. |
 | <img src="assets/mascots/bitacora.svg" width="48" alt=""> | [bitacora](https://github.com/grojasv/bitacora) | Sello, a rubber stamp, keeps your flights, trains and stays on your phone, offline, and stamps every stop. |
 | <img src="assets/mascots/school-menu.svg" width="48" alt=""> | [school-menu](https://github.com/grojasv/school-menu) | Gus, a little chef pot, serves today's school lunch and a dinner idea to go with it. |
+| <img src="assets/mascots/cami-a-lluc.svg" width="48" alt=""> | [cami-a-lluc](https://github.com/grojasv/cami-a-lluc) | Llum, a walking moon in little boots, trains you for the Palma to Lluc night walk, town by town. |
 
 ## Run it locally
 

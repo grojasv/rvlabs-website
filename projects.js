@@ -68,4 +68,13 @@ window.RV_PROJECTS = [
     langs: 'CA ES EN',
     shots: ['today’s lunch, with Gus', 'the day’s menu as a share card'],
   },
+  {
+    id: 'cami-a-lluc',
+    name: 'Camí a Lluc',
+    host: 'Llum',
+    blurb: 'Llum, a walking moon in little boots, trains you for the Palma to Lluc night walk: your longest walk moves her along the real route, and every town she reaches inks a stamp.',
+    color: '#0b1437',
+    langs: 'ES CA EN',
+    shots: ['Llum half-way along the night route, in Binissalem', 'the Pasagüell, with five towns stamped'],
+  },
 ];
