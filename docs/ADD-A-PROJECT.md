@@ -20,7 +20,7 @@ Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google
    node scripts/shelf.mjs https://padel.rvlabs.app/ … https://<subdomain>.rvlabs.app/
    ```
 
-   Copy the new app's entry to the end of `projects.js` (id, name, url, host, blurb, color, langs, wide). `url` is the app's
+   Copy the new app's entry to the end of `projects.js` (id, name, url, host, blurb, color, langs, wide; `langs` always in the order `CA ES EN`, like the switch in the apps). `url` is the app's
    own address: the **► Play** button links there, What's new and `scripts/shots.mjs` read from there, and the site's test
    fails when an entry has none or it is not an `https://<subdomain>.rvlabs.app/` address. Then add
    `shots: ['what screenshot 1 shows', 'what screenshot 2 shows']`: the alt text of the two screenshots. Keep the blurb to

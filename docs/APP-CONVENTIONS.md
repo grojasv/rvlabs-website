@@ -14,7 +14,7 @@ The scripts in `scripts/` make the shared images. They need `npm i playwright-co
 ## 1. README
 Reference: the [padel-score README](https://github.com/grojasv/padel-score) and its `docs/` folder. Same shape, same order, same HTML snippets:
 1. Centered mascot: `docs/mascot.svg` (standalone SVG, must render on GitHub through <img>: no external CSS, no scripts; inline any styles it needs).
-2. Centered `<h1>` name, a one-line pitch, then the line `▶ Play · ES · CA · EN · installs on your phone` (list only the languages the app has).
+2. Centered `<h1>` name, a one-line pitch, then the line `▶ Play · CA · ES · EN · installs on your phone` (list only the languages the app has).
 3. `docs/phones.png`: real screenshots at 390x844 (deviceScaleFactor 3), English UI where the app has English, light theme, taken from a local copy. Pick the two or three most attractive screens, with the mascot visible in at least one. Look at the PNGs before you use them.
 4. `## What it does`: three to five bullets, one line each, bold lead-in. Check every claim against the code: the old READMEs are partly out of date.
 5. `## Run it locally`: one code block.
