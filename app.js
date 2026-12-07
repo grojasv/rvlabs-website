@@ -58,7 +58,8 @@
   // A project's Spanish lives next to its English, in projects.js: { es: { blurb, shots, host } }.
   const loc = (p, k) => (ES && p.es && p.es[k]) || p[k];
 
-  const live = (p) => `https://grojasv.github.io/${p.id}/`;
+  // Each app's own address comes from its entry (app.json's url). No address, no Play button and an error: the test fails on it.
+  const live = (p) => p.url || (console.error(`${p.id}: no url in projects.js`), '');
   const source = (p) => `https://github.com/grojasv/${p.id}`;
   const mascot = (p) => `assets/mascots/${p.id}.svg`;
 
@@ -108,7 +109,7 @@
         </div>
       </div>
       <p class="blurb">${loc(p, 'blurb')}</p>
-      <p class="actions"><a class="btn" href="${live(p)}">${T.play}</a><a class="btn alt" href="${source(p)}">${T.source}</a></p>
+      <p class="actions">${live(p) ? `<a class="btn" href="${live(p)}">${T.play}</a>` : ''}<a class="btn alt" href="${source(p)}">${T.source}</a></p>
       <div class="news" hidden></div>
       <figure class="shots">${shots}</figure>`;
     panes.append(pane);
@@ -156,8 +157,9 @@
     return d.toLocaleDateString(T.locale, { day: '2-digit', month: 'short', ...year }).toUpperCase().replace('.', '');
   };
   P.forEach(async (p, i) => {
+    if (!p.url) return; // no address, nowhere to read from (and live() has already said so)
     try {
-      const r = await fetch(`${live(p)}data/news.json`);
+      const r = await fetch(`${p.url}data/news.json`);
       if (!r.ok) return;
       const items = (await r.json()).filter((n) => n && say(n.text)).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, NEWS_MAX);
       if (!items.length) return;

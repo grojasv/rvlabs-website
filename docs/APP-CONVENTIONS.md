@@ -29,7 +29,7 @@ Reference: the [padel-score README](https://github.com/grojasv/padel-score) and 
   If the repo has an icon generator script, extend that script; do not hand-edit generated files.
 - `theme-color`: a light and a dark value with `media` queries when the app has a dark theme.
 - Link preview: `icons/og.png` from `og.mjs` (name, the description in the app's default language, the app's main colour and a readable ink colour), plus
-  `og:type`, `og:url`, `og:title`, `og:description`, `og:image` (absolute https://grojasv.github.io/<repo>/icons/og.png), `og:image:width`, `og:image:height`
+  `og:type`, `og:url`, `og:title`, `og:description`, `og:image` (absolute https://<subdomain>.rvlabs.app/icons/og.png), `og:image:width`, `og:image:height`
   and `twitter:card` = `summary_large_image`.
 - Footer of the hub: a small, quiet link `RV Labs` to https://rvlabs.app/ next to the version line. It must not compete with the app's own UI.
 

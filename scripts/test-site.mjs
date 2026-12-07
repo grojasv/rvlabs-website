@@ -14,8 +14,8 @@ const errs = [], mails = []; // headless Chrome has no mail app: a mailto it cou
 // the page sort them), and Laboratorio Mellis with its own shape (a title, and `icon` as it was before its news moved to JSON).
 const NEWS = [1, 2, 3].map((id) => ({ id, version: `0.${id}.0`, date: `2020-01-0${id}`, emoji: '★', text: { es: `novedad ${id} <b>ya</b>`, ca: `novetat ${id}`, en: `news ${id} <b>now</b>` } }));
 const MELLIS = [{ id: 9, date: '2020-02-03', icon: '♥', title: { es: '¡Juego nuevo!', en: 'New game!' }, text: { es: 'Memory de los meses', en: 'Months Memory' } }];
-const newsRoute = (r) => r.fulfill({ json: /laboratorio-mellis/.test(r.request().url()) ? MELLIS : NEWS, headers: { 'access-control-allow-origin': '*' } });
-async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); await c.route('https://grojasv.github.io/*/data/news.json', newsRoute); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => r.url().startsWith('mailto:') ? mails.push(r.url()) : errs.push('failed ' + r.url())); return p; }
+const newsRoute = (r) => r.fulfill({ json: /\/\/mellis\./.test(r.request().url()) ? MELLIS : NEWS, headers: { 'access-control-allow-origin': '*' } });
+async function page(w, h, opts = {}) { const c = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...opts }); await c.route('https://*.rvlabs.app/data/news.json', newsRoute); const p = await c.newPage(); p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', (r) => r.url().startsWith('mailto:') ? mails.push(r.url()) : errs.push('failed ' + r.url())); return p; }
 const ok = (c, m) => { console.log(c ? 'ok  ' : 'FAIL', m); if (!c) process.exitCode = 1; };
 let p = await page(1280, 800);
 await p.goto(U); await p.waitForTimeout(500);
@@ -76,6 +76,7 @@ for (const [i, pr] of projects.entries()) {
   ok(imgs.length === 3 && imgs.every((m) => m.ok), `${pr.name}: mascot and both screenshots load`);
   ok(imgs.slice(1).every((m) => m.w && !/screen \d$/.test(m.alt)), `${pr.name}: screenshots have a size and say what they show`);
   ok(pr.shots && pr.shots.length === 2 && pr.blurb.length <= 180, `${pr.name}: projects.js entry has two shot captions and a short blurb`);
+  ok(/^https:\/\/[a-z0-9-]+\.rvlabs\.app\/$/.test(pr.url || '') && await p.locator('.pane.on .btn').first().getAttribute('href') === pr.url, `${pr.name}: Play opens its own address, ${pr.url}`);
 }
 // ---------- the head: title, description, link preview, icons ----------
 const head = await p.evaluate(() => {
@@ -132,7 +133,7 @@ await p.screenshot({ path: join(out, 'print.png'), fullPage: true });
 for (const extra of [1, 3]) {
   p = await page(360, 640, { hasTouch: true, isMobile: true });
   await p.route('**/projects.js', async (r) => {
-    const body = (await (await r.fetch()).text()).replace(/\];\s*$/, Array.from({ length: extra }, (_, k) => `{ id: 'fake-${k}', name: 'Fake ${k}', host: 'Testy', blurb: 'A temporary project with a rather long id.', color: '#336699', langs: 'CA ES EN', shots: ['one', 'two'] },`).join('') + '];');
+    const body = (await (await r.fetch()).text()).replace(/\];\s*$/, Array.from({ length: extra }, (_, k) => `{ id: 'fake-${k}', name: 'Fake ${k}', url: 'https://fake-${k}.rvlabs.app/', host: 'Testy', blurb: 'A temporary project with a rather long id.', color: '#336699', langs: 'CA ES EN', shots: ['one', 'two'] },`).join('') + '];');
     r.fulfill({ body, contentType: 'text/javascript' });
   });
   await p.route('**/assets/*/fake-*', (r) => { const u = r.request().url().replace(/fake-\d+/, projects[0].id); r.continue({ url: u }); });
@@ -164,7 +165,7 @@ for (const extra of [1, 3]) {
   await s.context().close();
   // An app that cannot be read (offline, no file yet, not JSON): its pane shows no news and the page is as before.
   for (const [how, answer] of [['is offline', (r) => r.abort()], ['has no news file', (r) => r.fulfill({ status: 404, body: 'nope' })], ['answers with something else', (r) => r.fulfill({ body: '<html>', headers: { 'access-control-allow-origin': '*' } })]]) {
-    const c = await br.newContext({ viewport: { width: 1280, height: 800 } }); await c.route('https://grojasv.github.io/*/data/news.json', answer);
+    const c = await br.newContext({ viewport: { width: 1280, height: 800 } }); await c.route('https://*.rvlabs.app/data/news.json', answer);
     const b = await c.newPage(); const thrown = []; b.on('pageerror', (e) => thrown.push(e.message));
     await b.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1')); await b.goto(U); await b.waitForTimeout(600);
     ok(thrown.length === 0 && (await b.locator('.pane .news:not([hidden])').count()) === 0 && (await b.locator('.pane.on .blurb').isVisible()), `an app that ${how}: no news, nothing breaks`);

@@ -2,9 +2,13 @@
 
 A project is one entry in `projects.js` and three images. Nothing else changes: the file list, the parade, the
 `N file(s)` count, the boot screen's mascot count and the `1-N Select` hint in the status bar all follow `projects.js`.
-Add an app only once it is live at `https://grojasv.github.io/<id>/`.
+Add an app only once it is live at its own address, `https://<subdomain>.rvlabs.app/` (for example `https://padel.rvlabs.app/`).
+The app claims that address itself, from rvlabs-skeleton's folder: `node scripts/subdomain.mjs ../<id>` writes `subdomain` and
+`url` into its `app.json`, its `CNAME` and its head tags, turns on the custom domain and HTTPS in its Pages settings, and checks the
+new address live. There is no DNS step: `*.rvlabs.app` already points at GitHub Pages. See § 2 of rvlabs-skeleton's
+`docs/CONVENTIONS.md`.
 
-The project's **What's new** needs nothing either: the page reads the app's own `https://grojasv.github.io/<id>/data/news.json`
+The project's **What's new** needs nothing either: the page reads the app's own `<url>data/news.json` (for example `https://padel.rvlabs.app/data/news.json`)
 (the family standard: `id`, `version`, `date`, `emoji`, `text: { es, ca, en }`) and shows its two newest lines, in Spanish or
 English. An app without that file simply shows no news.
 
@@ -13,10 +17,12 @@ Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google
 1. **The entry.** In `~/Lab/rvlabs-skeleton`, print the shelf from the live apps, in shelf order, the new one last:
 
    ```bash
-   node scripts/shelf.mjs https://grojasv.github.io/padel-score/ … https://grojasv.github.io/<id>/
+   node scripts/shelf.mjs https://padel.rvlabs.app/ … https://<subdomain>.rvlabs.app/
    ```
 
-   Copy the new app's entry to the end of `projects.js` (id, name, host, blurb, color, langs, wide). Then add
+   Copy the new app's entry to the end of `projects.js` (id, name, url, host, blurb, color, langs, wide). `url` is the app's
+   own address: the **► Play** button links there, What's new and `scripts/shots.mjs` read from there, and the site's test
+   fails when an entry has none or it is not an `https://<subdomain>.rvlabs.app/` address. Then add
    `shots: ['what screenshot 1 shows', 'what screenshot 2 shows']`: the alt text of the two screenshots. Keep the blurb to
    one or two short sentences (180 characters at most): who the mascot is, what the app does, and the one thing a visitor
    would want to know. Not a feature list.

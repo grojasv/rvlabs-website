@@ -12,7 +12,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const WIDTH = 508; // px of every portrait JPEG on the shelf
 const DAY = new Date('2026-12-02T12:30:00+01:00'); // a Wednesday with a school menu, outside any season's costume
 const HOUR = 3600e3;
-const live = (id) => `https://grojasv.github.io/${id}/`;
+// Each app's address is its url in projects.js (its own subdomain, https://<subdomain>.rvlabs.app/).
+const shelf = {}; new Function('window', readFileSync(join(root, 'projects.js'), 'utf8'))(shelf);
+const live = (id) => { const p = shelf.RV_PROJECTS.find((x) => x.id === id); if (!p?.url) throw new Error(`${id}: no url in projects.js`); return p.url; };
 // Opens What's new once, so the hub shows no "new version" card.
 const seen = async (p, url) => { await p.goto(`${url}?season=none#/news`); await p.waitForTimeout(800); };
 

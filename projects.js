@@ -1,13 +1,14 @@
 // The projects on the shelf, in shelf order. Adding one is one entry here plus its images:
 // its mascot in assets/mascots/<id>.svg and two screenshots in assets/shots/<id>-1.jpg and <id>-2.jpg (scripts/shots.mjs).
-// Fields: id (the repo name, also the live URL), name, host (the mascot), blurb (one or two short sentences),
+// Fields: id (the repo name), name, url (the app's own address, https://<subdomain>.rvlabs.app/: Play links there and What's new is read from there), host (the mascot), blurb (one or two short sentences),
 // color (the mascot tile), langs, shots (what each screenshot shows, for its alt text), wide (which shots are landscape).
 // es: the Spanish blurb and shots (and host, when it changes), shown to Spanish browsers. Keep it as informal as the English.
-// The id, name, host, color and langs come from the app's app.json: rvlabs-skeleton's scripts/shelf.mjs prints them. See docs/ADD-A-PROJECT.md.
+// The id, name, url, host, color and langs come from the app's app.json: rvlabs-skeleton's scripts/shelf.mjs prints them. See docs/ADD-A-PROJECT.md.
 window.RV_PROJECTS = [
   {
     id: 'padel-score',
     name: 'Padel Score',
+    url: 'https://padel.rvlabs.app/',
     host: 'Bolo',
     blurb: 'Bolo keeps the score of your padel match and calls every point out loud. Score by voice or by tap; ping pong too.',
     color: '#1f5fbf',
@@ -19,6 +20,7 @@ window.RV_PROJECTS = [
   {
     id: 'gym-coach',
     name: 'Gym Coach',
+    url: 'https://gym.rvlabs.app/',
     host: 'El Titán',
     blurb: 'El Titán, a cartoon luchador, coaches your workout out loud, with a timer and posture cues, and tells you when you are ready to level up.',
     color: '#ffc72c',
@@ -29,6 +31,7 @@ window.RV_PROJECTS = [
   {
     id: 'heladero-loco',
     name: 'Heladero Loco',
+    url: 'https://heladero.rvlabs.app/',
     host: 'El Heladero Loco',
     blurb: 'A goggle-wearing soft-serve swirl helps you build protein ice cream tubs for the Ninja CREAMi, counts the macros and learns with you which mix works.',
     color: '#8fe0c4',
@@ -39,6 +42,7 @@ window.RV_PROJECTS = [
   {
     id: 'laboratorio-mellis',
     name: 'Laboratorio Mellis',
+    url: 'https://mellis.rvlabs.app/',
     host: 'The twins',
     blurb: 'Learning games for 7-year-olds, hosted by two twin scientists who read every screen aloud. Thirteen games, thirteen lessons and a trophy room to fill.',
     color: '#ffb3d9',
@@ -49,6 +53,7 @@ window.RV_PROJECTS = [
   {
     id: 'economics-game',
     name: 'Economics Game',
+    url: 'https://economia.rvlabs.app/',
     host: 'Duro',
     blurb: 'Duro, a coin with opinions, hosts an economics quiz show for adults. He reads every question aloud, and the prize doubles until you cash out.',
     color: '#f5ecd9',
@@ -59,6 +64,7 @@ window.RV_PROJECTS = [
   {
     id: 'bitacora',
     name: 'Bitácora',
+    url: 'https://bitacora.rvlabs.app/',
     host: 'Sello',
     blurb: 'Sello, a rubber stamp, keeps your flights, trains and stays on your phone, offline, and stamps every stop. Share a journal with a link, no account needed.',
     color: '#7a2e1d',
@@ -69,6 +75,7 @@ window.RV_PROJECTS = [
   {
     id: 'school-menu',
     name: 'School Menu',
+    url: 'https://menu.rvlabs.app/',
     host: 'Gus',
     blurb: "Gus, a little chef pot, serves today's school lunch and a dinner idea to go with it, reads it out loud and sends it to the family chat.",
     color: '#178a78',
@@ -79,6 +86,7 @@ window.RV_PROJECTS = [
   {
     id: 'cami-a-lluc',
     name: 'Camí a Lluc',
+    url: 'https://lluc.rvlabs.app/',
     host: 'Llum',
     blurb: 'Llum, a walking moon in little boots, trains you for the Palma to Lluc night walk: your longest walk moves her along the real route, and every town she reaches inks a stamp.',
     color: '#0b1437',
