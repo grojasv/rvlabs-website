@@ -1,5 +1,5 @@
 // RV Labs: the page logic. Builds the project list from projects.js, then adds the boot screen,
-// the typed prompt, keyboard shortcuts, themes, the CRT switch, the postcard and one easter egg.
+// the typed prompt, keyboard shortcuts, themes, the CRT switch, the postcard and the shared program window.
 (function () {
   'use strict';
 
@@ -133,15 +133,26 @@
     if (scroll) $('projects').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   }
   files.tabIndex = 0;
-  files.addEventListener('click', (e) => { const li = e.target.closest('li'); if (li) select(+li.dataset.i); });
-  files.addEventListener('mouseover', (e) => { const li = e.target.closest('li'); if (li && matchMedia('(hover: hover)').matches) select(+li.dataset.i); });
-  parade.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) select(+b.dataset.i, { scroll: true }); });
+  function meet() {
+    lab.discover(current);
+    lab.jingle(current);
+  }
+  function visit(i) {
+    select(i, { scroll: true });
+    lab.react(current);
+    meet();
+  }
+  files.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (li) { select(+li.dataset.i); meet(); }
+  });
+  files.addEventListener('mousemove', (e) => { const li = e.target.closest('li'); if (li && +li.dataset.i !== current && matchMedia('(hover: hover)').matches) select(+li.dataset.i); });
+  parade.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) visit(+b.dataset.i); });
   panes.addEventListener('click', (e) => {
     const tile = e.target.closest('.tile');
     if (!tile) return;
-    tile.classList.remove('jump');
-    void tile.offsetWidth; // restart the animation
-    tile.classList.add('jump');
+    lab.react(current);
+    meet();
   });
   select(0);
 
@@ -181,9 +192,16 @@
 
   // ---------- themes and the CRT switch ----------
   const THEMES = ['turbo', 'amber', 'phosphor', 'c64', 'paper'].map((id, i) => [id, T.themes[i]]);
+  if (store.get('rvlabs.sunset') === 'on') unlockTheme(false);
+  function unlockTheme(activate) {
+    if (!THEMES.some(([id]) => id === 'sunset')) THEMES.push(['sunset', ES ? 'Ocaso' : 'Sunset']);
+    store.set('rvlabs.sunset', 'on');
+    if (activate) setTheme('sunset');
+  }
   function setTheme(id) {
     const t = THEMES.find((x) => x[0] === id) || THEMES[0];
     root.dataset.theme = t[0];
+    document.dispatchEvent(new Event('rvtheme'));
     $('themeName').textContent = t[1];
     store.set('rvlabs.theme', t[0]);
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
@@ -209,12 +227,20 @@
   function freshCard() {
     let i = Math.floor(Math.random() * P.length);
     if (i === face) i = (i + 1) % P.length;
+    setStamp(i);
+    $('note').textContent = NOTES[sent % NOTES.length];
+  }
+  function setStamp(i) {
     face = i;
     const p = P[i];
     card.style.setProperty('--c', p.color);
     $('stampImg').src = mascot(p);
-    $('note').textContent = NOTES[sent % NOTES.length];
+    $('stampBtn').title = loc(p, 'host') + (ES ? ' · Cambiar sello' : ' · Change stamp');
   }
+  $('stampBtn').onclick = (e) => {
+    e.stopPropagation();
+    if (!busy) { setStamp((face + 1) % P.length); lab.beep(490, .06); }
+  };
   freshCard();
   $('postmark').innerHTML = `MALLORCA<br>${new Date().toLocaleDateString(T.locale, { day: '2-digit', month: 'short' }).toUpperCase().replace('.', '')}<br>★`;
   function send(e) {
@@ -251,7 +277,17 @@
   });
 
   // ---------- clock ----------
-  const tick = () => { $('clock').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  let palma = false;
+  function tick() {
+    const time = new Date().toLocaleTimeString('en-GB', {
+      hour: '2-digit', minute: '2-digit', timeZone: palma ? 'Europe/Madrid' : undefined,
+    });
+    const clock = $('clock');
+    clock.textContent = (palma ? (+time.slice(0, 2) >= 7 && +time.slice(0, 2) < 20 ? '☀ ' : '☾ ') : '') + time;
+    clock.title = palma ? (ES ? 'Volver a la hora local' : 'Show local time') : (ES ? 'Hora de Mallorca' : 'Show Mallorca time');
+    clock.setAttribute('aria-pressed', palma);
+  }
+  $('clock').onclick = () => { palma = !palma; tick(); };
   tick();
   setInterval(tick, 20000);
 
@@ -303,12 +339,13 @@
   const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   let konami = 0;
   document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || document.querySelector('dialog[open]') || e.target.closest('input,textarea,select,[contenteditable]')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     konami = key === KONAMI[konami] ? konami + 1 : key === KONAMI[0] ? 1 : 0;
     if (konami === KONAMI.length) { konami = 0; party(); return; }
-    if (/^[1-9]$/.test(key) && +key <= P.length) select(+key - 1, { scroll: true });
-    else if ((key === 'ArrowDown' || key === 'ArrowUp') && document.activeElement === files) { e.preventDefault(); select(current + (key === 'ArrowDown' ? 1 : -1)); }
+    if (/^[1-9]$/.test(key) && +key <= P.length) { select(+key - 1, { scroll: true }); meet(); }
+    else if ((key === 'ArrowDown' || key === 'ArrowUp') && document.activeElement === files) { e.preventDefault(); select(current + (key === 'ArrowDown' ? 1 : -1)); meet(); }
     else if (key === 'Enter' && !e.target.closest('a, button')) location.href = live(P[current]);
     else if (key === 't') nextTheme();
     else if (key === 'c') toggleCrt();
@@ -319,7 +356,10 @@
 
   // ---------- the party: it rains mascots ----------
   function party() {
-    if (calm) return;
+    if (calm) {
+      open('PARTY.EXE').textContent = '★ ' + P.map(p => loc(p, 'host')).join(' ★ ') + ' ★';
+      return;
+    }
     for (let i = 0; i < 28; i++) {
       const img = document.createElement('img');
       img.className = 'party';
@@ -333,5 +373,61 @@
       document.body.append(img);
     }
   }
-  window.RVLabs = { party }; // also reachable from the console
+  // Programs share a modal. Dispose timers and listeners on Escape or when switching programs.
+  const dialog = $('program'), body = $('programBody');
+  let dispose;
+  function reset() {
+    dispose?.();
+    dispose = null;
+    body.replaceChildren();
+    body.className = '';
+  }
+  function open(title, cleanup) {
+    reset();
+    dispose = cleanup;
+    $('programTitle').textContent = title;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    $('closeBtn').focus();
+    return body;
+  }
+  const close = () => dialog.close();
+  dialog.addEventListener('close', () => { if (!dialog.open) reset(); });
+  $('closeBtn').onclick = close;
+  $('closeBtn').ariaLabel = ES ? 'Cerrar' : 'Close';
+  $('commandBtn').ariaLabel = ES ? 'Abrir terminal' : 'Open terminal';
+  $('commandBtn').onclick = $('helpBtn').onclick = () => lab.terminal();
+  $('dexBtn').onclick = () => lab.dex();
+  $('islandBtn').onclick = () => lab.island();
+  $('randomBtn').onclick = () => visit(current + 1 + Math.floor(Math.random() * (P.length - 1)));
+  if (ES) {
+    $('helpBtn').textContent = '[?] Ayuda';
+    $('randomBtn').textContent = '↻ Al azar';
+  }
+
+  // Bolo's entirely unnecessary repair service.
+  let taps = 0, lastTap = 0;
+  $('logo').onclick = () => {
+    const now = Date.now();
+    taps = now - lastTap < 900 ? taps + 1 : 1;
+    lastTap = now;
+    if (taps < 4) return;
+    taps = 0;
+    const panel = open('BOLO.SYS', () => clearTimeout(timer));
+    const message = document.createElement('p');
+    message.textContent = ES ? 'ERROR 04 · Demasiados clics. Bolo está reparando el logo…' : 'ERROR 04 · Too many clicks. Bolo is repairing the logo…';
+    message.role = 'status';
+    const bolo = new Image(94);
+    bolo.src = mascot(P[0]);
+    bolo.alt = 'Bolo';
+    panel.append(bolo, message);
+    const timer = setTimeout(() => {
+      lab.beep(660, .12);
+      message.textContent = ES ? 'Listo. Solo había que soplar el cartucho.' : 'Fixed. Just had to blow on the cartridge.';
+    }, calm ? 0 : 1400);
+  };
+
+  const lab = window.RVLabs = {
+    ES, calm, store, open, close, party, visit, nextTheme, toggleCrt, unlockTheme,
+  };
 })();

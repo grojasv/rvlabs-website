@@ -1,0 +1,34 @@
+.cabinet { max-width: 520px; text-align: center; margin: auto; padding: 6px; }
+.cabinet h3 {
+  display: flex; justify-content: center; align-items: center; gap: .4em;
+  color: var(--hi); font-size: 1.25em; font-weight: normal; margin: 0 0 .45em;
+}
+.cabinet h3 img { width: 1.55em; height: 1.55em; }
+.cabinet header, .arc-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cabinet header { justify-content: space-between; margin-bottom: .6em; color: var(--ac); }
+.cabinet button { cursor: pointer; font: inherit; min-height: 40px; }
+.cartridges, .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cartridges button, .pairs button {
+  background: var(--bg); color: var(--fg); border: 2px solid var(--ac);
+  display: grid; justify-items: center; align-items: center; padding: 6px; gap: 4px;
+}
+.cartridges small { color: var(--hi); }
+.cartridges img { width: clamp(46px, 12vmin, 80px); aspect-ratio: 1; }
+.cartridges button:hover, .pairs button:enabled:hover { background: var(--ac); color: var(--sel-fg); }
+.cartridges button:hover small { color: inherit; }
+.cabinet p { margin: .6em auto; }
+.arc-actions { justify-content: center; }
+.pairs + p { min-height: 2.3em; }
+.pairs { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: min(390px, 57dvh); margin: auto; gap: 7px; }
+.pairs button { aspect-ratio: 1; color: var(--hi); font-size: 1.45em; padding: 2px; }
+.pairs button:disabled { border-color: var(--hi); border-style: dashed; cursor: default; }
+.pairs img { width: 100%; height: 100%; object-fit: contain; min-height: 0; min-width: 0; }
+.duro-coin {
+  width: min(36dvh, 68%, 180px); aspect-ratio: 1; background: var(--hi); color: var(--sel-fg);
+  border-radius: 50%; display: grid; place-items: center; margin: 12px auto;
+  border: 10px double; font-size: clamp(36px, 10vmin, 70px); box-shadow: 6px 6px var(--shadow);
+}
+.cabinet canvas {
+  width: min(100%, 74dvh); display: block; margin: auto; border: 2px solid var(--fg);
+  image-rendering: pixelated; touch-action: none; cursor: crosshair;
+}

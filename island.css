@@ -1,0 +1,26 @@
+.isle-view { position: relative; }
+.isle-view canvas { display: block; width: 100%; image-rendering: pixelated; }
+.isle-view::after {
+  content: attr(data-time); position: absolute; top: 5%; right: 2%;
+  font-size: clamp(16px, 3vw, 23px); padding: 0 .4em; color: white; background: #101640; text-shadow: none;
+}
+.isle-trip { display: grid; align-items: center; grid-template-columns: 39% 1fr; gap: 16px; margin: 14px 0; }
+.isle-trip svg { width: 100%; background: #105993; }
+.isle-trip circle { stroke: #351f31; stroke-width: 1.5; }
+.isle-stops { display: flex; flex-wrap: wrap; gap: 3px 6px; }
+.isle-stops button, .isle-saver button { background: transparent; color: var(--ac); font: inherit; border: 0; cursor: pointer; }
+.isle-stops button { padding: .15em .35em; }
+.isle-stops button[aria-pressed="true"], .isle-stops button:hover { color: var(--sel-fg); background: var(--ac); }
+.isle-trip p { margin: 8px 0 0; }
+.isle-idle { cursor: pointer; }
+.isle-idle input { width: 18px; height: 18px; accent-color: var(--ac); }
+dialog.isle-saver {
+  position: fixed; inset: 0; margin: 0; padding: 0; border: 0; width: 100%; height: 100%;
+  max-width: none; max-height: none; font: inherit; background: #0b1037; cursor: pointer;
+}
+dialog.isle-saver[open] { display: grid; place-content: center; grid-template-columns: min(100%, 220dvh); }
+.isle-saver button { margin: 1em auto 0; color: #fff6c1; }
+@media (max-width: 560px) {
+  .isle-trip { grid-template-columns: 100%; gap: 8px; }
+  .isle-trip svg { max-width: 175px; justify-self: center; }
+}

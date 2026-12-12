@@ -21,22 +21,28 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/VT323.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <noscript><style>.status, .parade, .split, #copyBtn { display: none; }</style></noscript>
+  <noscript><style>.status, #commandBtn, #stampBtn, .programs, .parade, .split, #copyBtn { display: none; }</style></noscript>
   <script>
     // Decided before the first paint, so the page never flashes the wrong theme or skips the boot screen.
     (function () {
-      var d = document.documentElement, get = function (s, k) { try { return s.getItem(k); } catch (e) { return null; } };
-      var theme = get(localStorage, 'rvlabs.theme');
+      var d = document.documentElement, get = function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } };
+      var theme = get('localStorage', 'rvlabs.theme');
       if (theme) d.dataset.theme = theme;
-      if (get(localStorage, 'rvlabs.crt') === 'off') d.dataset.crt = 'off';
+      if (get('localStorage', 'rvlabs.crt') === 'off') d.dataset.crt = 'off';
       var forced = /[?&]intro\b/.test(location.search);
       // Spanish for Spanish browsers, English for everyone else; ?lang=es or ?lang=en forces one. There is no selector on purpose.
       var asked = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
       if (/^es/i.test(asked || navigator.language || '')) d.lang = 'es';
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!calm && (forced || !get(sessionStorage, 'rvlabs.intro'))) d.classList.add('boot');
+      if (!calm && (forced || !get('sessionStorage', 'rvlabs.intro'))) d.classList.add('boot');
     })();
   </script>
+  <link rel="stylesheet" href="mascots.css">
+  <link rel="stylesheet" href="eggs.css">
+  <link rel="stylesheet" href="terminal.css">
+  <link rel="stylesheet" href="dex.css">
+  <link rel="stylesheet" href="island.css">
+  <link rel="stylesheet" href="arcade.css">
 </head>
 <body>
   <div id="boot" class="boot-screen" aria-hidden="true"><pre id="bootText"></pre><p class="boot-skip" data-t="skip">tap or press any key to skip</p></div>
@@ -46,17 +52,23 @@
     <a href="#projects" data-t="mProjects"><b>P</b>rojects</a>
     <a href="#about" data-t="mAbout"><b>A</b>bout</a>
     <a href="#contact" data-t="mMail"><b>M</b>ail</a>
-    <span class="clock" id="clock" aria-hidden="true"></span>
+    <button class="clock" id="clock" type="button"></button>
   </header>
 
   <main>
     <section class="win hero" aria-labelledby="heroTitle">
       <h2 class="win-title" aria-hidden="true">═ RVLABS.EXE ═</h2>
       <h1 id="heroTitle" class="sr">RV Labs</h1>
-      <pre class="logo" id="logo" aria-hidden="true"></pre>
+      <button type="button" class="logo" id="logo" aria-label="RV Labs"></button>
       <p class="tag" data-t="tag">Small apps. Big mascots. Made in Mallorca.</p>
-      <p class="prompt"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="typed"></span><span class="cur" aria-hidden="true"></span></p>
+      <button class="prompt" id="commandBtn" type="button"><span aria-hidden="true">C:\RVLABS&gt; </span><span id="typed"></span><span class="cur" aria-hidden="true"></span></button>
       <div class="parade" id="parade" role="group" aria-label="The mascots"></div>
+      <div class="programs">
+        <button id="helpBtn" type="button">[?] Help</button>
+        <button id="dexBtn" type="button">★ MascotDex <span id="dexCount"></span></button>
+        <button id="islandBtn" type="button">☀ Mallorca.exe</button>
+        <button id="randomBtn" type="button">↻ Random</button>
+      </div>
     </section>
 
     <section class="win" id="projects" aria-labelledby="projectsTitle">
@@ -83,7 +95,7 @@
         <div class="card" id="card">
           <p class="card-note" id="note">Hola Guille! I have an idea for an app…</p>
           <p class="card-addr"><span>info@rvlabs.app</span><span>RV Labs</span><span>Mallorca</span></p>
-          <span class="stamp" aria-hidden="true"><img id="stampImg" src="assets/mascots/padel-score.svg" alt=""></span>
+          <button type="button" class="stamp" id="stampBtn"><img id="stampImg" src="assets/mascots/padel-score.svg" alt=""></button>
           <span class="postmark" id="postmark" aria-hidden="true">MALLORCA<br>★</span>
         </div>
         <svg class="mailbox" viewBox="0 0 36 30" width="108" height="90" aria-hidden="true" shape-rendering="crispEdges">
@@ -103,13 +115,27 @@
     <span class="keys"><b id="numKeys">1-9</b> <span data-t="kSelect">Select</span></span>
     <span class="keys"><b>↑↓</b> <span data-t="kBrowse">Browse</span></span>
     <span class="keys"><b>Enter</b> <span data-t="kPlay">Play</span></span>
-    <button type="button" id="themeBtn"><b>T</b> <span data-t="kTheme">Theme</span>: <span id="themeName"></span></button>
+    <button type="button" id="themeBtn"><b>T</b> <span data-t="kTheme">Theme</span><span class="theme-value">: <span id="themeName"></span></span></button>
     <button type="button" id="crtBtn"><b>C</b> CRT <span id="crtName"></span></button>
+    <button type="button" id="soundBtn"></button>
+    <button type="button" id="secretsBtn" aria-haspopup="dialog"></button>
   </footer>
+
+  <dialog id="program" aria-labelledby="programTitle">
+    <header><span id="programTitle"></span><button id="closeBtn" type="button">[×]</button></header>
+    <div id="programBody"></div>
+  </dialog>
 
   <div class="crt" aria-hidden="true"></div>
 
   <script src="projects.js"></script>
   <script src="app.js"></script>
+  <script src="sound.js"></script>
+  <script src="mascots.js"></script>
+  <script src="eggs.js"></script>
+  <script src="dex.js"></script>
+  <script src="island.js"></script>
+  <script src="arcade.js"></script>
+  <script src="terminal.js"></script>
 </body>
 </html>

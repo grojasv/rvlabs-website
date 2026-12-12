@@ -1,0 +1,20 @@
+.terminal [role="log"] {
+  height: clamp(6em, 32dvh, 12em); overflow: auto; white-space: pre-wrap;
+  overscroll-behavior: contain; scrollbar-color: var(--ac) var(--bg);
+}
+.terminal [role="log"] > div:first-child, .terminal label { color: var(--hi); }
+.terminal form {
+  border-block: 1px dashed var(--ac); margin: 10px 0; display: flex;
+  align-items: center; gap: .25em;
+}
+.terminal input {
+  flex: 1; min-width: 0; font: inherit; background: none; color: var(--fg);
+  border: 0; padding: 4px; caret-color: var(--hi); outline-offset: -2px;
+}
+.terminal input::placeholder { color: var(--ac); opacity: 1; }
+.command-keys { display: flex; flex-wrap: wrap; gap: 2px 6px; }
+.terminal button {
+  font: inherit; color: var(--ac); border: none; background: none; cursor: pointer;
+  min-width: 40px; min-height: 40px; padding: 0 .35em;
+}
+.terminal button:hover, .terminal button:focus-visible { background: var(--ac); color: var(--sel-fg); }

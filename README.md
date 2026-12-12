@@ -9,9 +9,18 @@
 ## What it is
 
 - **A shelf of my personal projects**, each one hosted by its own mascot.
-- **DOS style**: a boot screen, a file list, five themes and a CRT switch.
+- **DOS style**: a boot screen, a file list, five themes, a collectible sixth palette and a CRT switch.
 - **What's new, live**: each project shows its app's two newest lines for players, read from the app's own `data/news.json`. Nothing to update here when an app ships.
 - **Keyboard friendly**: the number keys select a project, `Enter` plays it, `T` changes the theme, `C` switches the CRT layer.
+
+## Things to try
+
+- Open **★ Secrets** in the footer for the bilingual guide to hidden interactions, costumes, commands and games.
+- Tap a mascot or its project portrait to hear from the host. Select every project to complete the MascotDex and unlock Sunset. Hovering only previews an app.
+- Open the prompt or Help. Try `run 3`, `party`, `mallorca` or `secrets`. Use the arrow keys to recall commands and Escape to close a window.
+- Run `arcade.exe` to play Bolo Pong, Scoop Catch, Double or Nothing or Mascot Memory. Scores and discoveries stay in this browser.
+- Click the clock for Mallorca time. Mallorca.exe has an island map and a two-minute screensaver setting. The idle screen starts disabled for visitors who prefer reduced motion.
+- Sound is opt-in. The browser synthesizes a short tune for each host. Tap the postcard stamp to cycle through them before opening your email app.
 
 ## The projects
 

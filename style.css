@@ -109,8 +109,6 @@ main { width: 100%; max-width: 1040px; margin: 0 auto; padding: 14px 16px 28px; 
   box-shadow: 8px 8px 0 var(--shadow); display: grid; place-items: center; cursor: pointer; padding: 0;
 }
 .tile img { width: 124px; max-height: 122px; animation: step 1.1s steps(2) infinite; }
-.tile.jump img { animation: jump .6s ease-out; }
-@keyframes jump { 30% { transform: translateY(-26px) rotate(-8deg) scale(1.08); } 60% { transform: translateY(0) rotate(4deg); } 80% { transform: translateY(-8px); } }
 .pane h3 { margin: 0; color: var(--hi); font-size: 1.4em; font-weight: 400; line-height: 1; }
 .pane .host { color: var(--ac); margin: 2px 0 6px; }
 .pane .host .langs { display: block; }
@@ -251,3 +249,59 @@ html:not([data-crt="off"]) body { text-shadow: 0 0 6px color-mix(in srgb, curren
   .actions a[href^="http"]::after { content: " " attr(href); font-size: .8em; }
   .win { break-inside: auto; }
 }
+
+/* Programs share the same window and keyboard focus. */
+[data-theme="sunset"] {
+  --bg: #250d39; --fg: #ffdfc5; --hi: #ffbc65; --ac: #ff88b8;
+  --bar: #ffb393; --bar-fg: #250d39; --hot: #76203f; --sel-fg: #250d39;
+  --btn: #69e1ce; --btn-fg: #250d39; --shadow: #10031c;
+}
+.clock, #commandBtn, .programs button, #closeBtn {
+  font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer;
+}
+.clock:hover, #closeBtn:hover { color: var(--bar); background: var(--bar-fg); }
+#commandBtn { display: block; text-align: left; min-height: 1.4em; }
+#commandBtn:hover { color: var(--hi); }
+.programs {
+  display: flex; flex-wrap: wrap; gap: 0 1.2em; border-top: 1px dashed var(--ac);
+  padding-top: 8px; margin-top: 18px; color: var(--ac);
+}
+.programs button { min-height: 36px; }
+.programs button:hover, .programs button:focus-visible { background: var(--ac); color: var(--sel-fg); }
+#dexCount { color: var(--hi); }
+#dexBtn:hover span, #dexBtn:focus-visible span { color: inherit; }
+#logo { display: block; white-space: pre; max-width: 100%; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.stamp { cursor: pointer; padding: 0; }
+.stamp:hover, .stamp:focus-visible { outline: 2px dashed var(--ink); }
+body:has(dialog[open]) { overflow: hidden; }
+#program {
+  color: var(--fg); background: var(--bg); width: min(740px, 96vw); max-width: 96vw;
+  max-height: 92dvh; padding: 0; border: 4px double var(--fg);
+  box-shadow: 9px 9px var(--shadow); overscroll-behavior: contain;
+}
+#program::backdrop { background: #000a; }
+#program > header {
+  display: flex; justify-content: space-between; align-items: center;
+  position: sticky; top: 0; z-index: 3; background: var(--bar); color: var(--bar-fg); padding-left: 12px;
+}
+#closeBtn { min-width: 48px; min-height: 40px; outline-offset: -3px; }
+#programBody { padding: clamp(10px, 2.5vw, 22px); overflow-wrap: anywhere; }
+#programBody:focus { outline: none; }
+@media screen {
+  .parade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2%; }
+  .parade button { width: 100%; }
+}
+@media screen and (max-width: 720px) {
+  .parade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4%; }
+  .parade button { max-width: 96px; justify-self: center; }
+  .programs { display: grid; grid-template-columns: auto auto; gap: 0 6px; justify-content: space-between; }
+  .programs button { text-align: left; }
+  .status { gap: 2px 6px; justify-content: space-between; padding-inline: 5px; }
+}
+@media screen and (max-width: 420px) {
+  .bar, .status, .programs { font-size: 18px; }
+  #commandBtn { font-size: min(6vw, 21px); }
+  .bar { gap: 2px 4px; padding-inline: 6px; }
+  .status button { padding: 2px; }
+}
+@media print { .programs, #commandBtn, #program { display: none; } }

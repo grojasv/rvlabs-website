@@ -1,0 +1,61 @@
+.quip {
+  position: relative; margin: 22px 5px 0 0; padding: 6px 12px;
+  color: var(--sel-fg); background: var(--ac); box-shadow: 5px 5px var(--shadow);
+  text-shadow: none;
+}
+.quip:empty { display: none; }
+.quip::before {
+  content: ""; position: absolute; left: 44px; bottom: 100%; width: 18px; height: 12px;
+  background: inherit; clip-path: polygon(0 0, 33% 0, 33% 33%, 66% 33%, 66% 66%, 100% 66%, 100% 100%, 0 100%);
+}
+@media print { .quip { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pane-top[data-act], [data-act] .tile { position: relative; }
+  [data-act] .tile::after, .pane-top[data-act]::after {
+    position: absolute; pointer-events: none; text-shadow: none; font-family: var(--font);
+  }
+  [data-act] .tile img { animation: jump .6s ease-out; }
+
+  [data-act="padel-score"]::after {
+    content: ""; top: 0; left: 50px; width: 18px; height: 18px;
+    background: linear-gradient(45deg, #c2e000 42%, white 42% 55%, #c2e000 55%);
+    border: 2px solid #142200; border-radius: 50%; box-shadow: 2px 2px var(--shadow);
+    animation: serve 1.65s linear forwards, bounce-ball .55s ease-in infinite alternate;
+  }
+  [data-act="gym-coach"] .tile img { animation: flex-muscles 1.3s steps(6); }
+  #projects:has([data-act="gym-coach"]) { animation: rumble .24s steps(4) .52s 2; }
+  [data-act="heladero-loco"] .tile::after {
+    content: ""; left: 0; top: 90%; width: 100%; height: 16px;
+    background: #ffe2ed; border-block: 3px solid #662b49;
+    clip-path: polygon(0 0,100% 0,100% 60%,85% 60%,85% 100%,72% 100%,72% 50%,41% 50%,41% 80%,34% 80%,34% 50%,22% 50%,22% 100%,10% 100%,10% 65%,0 65%);
+    transform-origin: top; animation: spill 1.7s steps(8) forwards;
+  }
+  [data-act="laboratorio-mellis"] .tile::after, [data-act="school-menu"] .tile::after,
+  [data-act="cami-a-lluc"] .tile::after {
+    content: "○ ° ○"; color: #a4ff6a; font-size: 32px; top: 20%; white-space: pre;
+    text-shadow: 2px 2px #321533; animation: waft .88s steps(10) 2 forwards;
+  }
+  [data-act="school-menu"] .tile::after { content: "≋ ≋ ≋"; color: white; }
+  [data-act="cami-a-lluc"] .tile::after { content: "✦ · ✦"; color: #fff885; }
+  [data-act="cami-a-lluc"] .tile img { animation: moonwalk 1.6s steps(12); }
+  [data-act="economics-game"] .tile img { animation: toss 1.3s ease-in-out; }
+  [data-act="bitacora"] .tile::after {
+    content: "★\A MALLORCA"; white-space: pre; right: -9px; bottom: -7px;
+    padding: 5px; background: #fff0cf; color: #921725; border: 4px double currentColor;
+    font-size: 21px; line-height: .9; transform: rotate(-12deg); animation: thump .38s steps(5);
+  }
+}
+@keyframes serve { 55% { left: calc(100% - 24px); } 100% { left: 46px; opacity: 0; } }
+@keyframes bounce-ball { to { transform: translateY(95px) rotate(360deg); } }
+@keyframes flex-muscles { 40%, 75% { transform: scale(1.15,1.08); } }
+@keyframes rumble { 25%, 75% { transform: translateX(3px); } 50% { transform: translateX(-3px); } }
+@keyframes spill { from { transform: scale(0); } 70% { transform: scale(1.12,1.4); } to { transform: scale(1.12,1.4); opacity: 0; } }
+@keyframes waft { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-53px) scale(1.2); } }
+@keyframes moonwalk { 25%, 75% { transform: rotate(-10deg) translateY(-12px); } 50% { transform: rotate(12deg) translateX(8px); } }
+@keyframes toss { 50% { transform: translateY(-30px) rotateY(540deg); } to { transform: rotateY(1080deg); } }
+@keyframes jump {
+  30% { transform: translateY(-26px) rotate(-8deg) scale(1.08); }
+  60% { transform: translateY(0) rotate(4deg); }
+  80% { transform: translateY(-8px); }
+}

@@ -1,0 +1,43 @@
+/* A little pixel millinery. Keep faces free, even on the smallest buttons. */
+.parade button { position: relative; }
+.parade:not([data-outfit=""])[data-outfit] button::after {
+  content: ""; position: absolute; width: 49%; aspect-ratio: 1.5; top: -16%; right: 12%;
+  pointer-events: none; transform: scaleX(var(--mirror, 1)) rotate(12deg);
+}
+.parade button:nth-child(even)::after { --mirror: -1; }
+.parade[data-outfit="bedtime"] button::after, .parade[data-outfit="christmas"] button::after {
+  background:
+    linear-gradient(white,white) right 67% / 19% 28% no-repeat,
+    linear-gradient(to top, white 20%, transparent 20%), var(--fabric);
+  clip-path: polygon(0 100%, 0 76%, 8% 76%, 8% 50%, 16% 50%, 16% 24%, 24% 24%, 24% 12%, 35% 12%, 35% 0, 68% 0, 68% 12%, 80% 12%, 80% 24%, 94% 24%, 94% 48%, 100% 48%, 100% 76%, 81% 76%, 81% 48%, 71% 48%, 71% 76%, 78% 76%, 78% 100%);
+}
+.parade[data-outfit="bedtime"] { --fabric: repeating-linear-gradient(90deg, #895fff 0 14%, #c8b7ff 14% 28%); }
+.parade[data-outfit="christmas"] { --fabric: #ec283d; }
+.parade[data-outfit="summer"] button::after {
+  background: linear-gradient(#ffd85a 50%, #ee5134 50% 70%, #ffd85a 70%);
+  clip-path: polygon(0 70%, 22% 70%, 22% 20%, 32% 20%, 32% 8%, 68% 8%, 68% 20%, 78% 20%, 78% 70%, 100% 70%, 100% 92%, 0 92%);
+}
+.parade[data-outfit="dimonis"] button::after {
+  background: linear-gradient(#ffe49b, #ff3b00 60%);
+  clip-path: polygon(0 0, 32% 70%, 68% 70%, 100% 0, 95% 92%, 5% 92%);
+}
+.parade.wave img { animation: salute .5s steps(6) calc(var(--d) * -.5); }
+@keyframes salute {
+  25% { transform: rotate(-12deg) scale(.93); }
+  60% { transform: translateY(-8px) rotate(8deg) scale(1.08); }
+}
+
+.secrets summary { cursor: pointer; color: var(--hi); padding: .4em 0; }
+.secrets details { border-bottom: 1px dashed var(--ac); }
+@media screen and (max-width: 1000px) {
+  .status .keys { display: none; }
+}
+.secrets b, .secrets a { font-weight: normal; color: var(--ac); }
+.secrets .actions { margin: 1em 0 .4em; }
+@media screen and (max-width: 500px) {
+  .status .theme-value, #secretsBtn b { display: none; }
+}
+@media screen and (max-width: 370px) {
+  .status button b { display: none; }
+  .status { column-gap: 0; }
+}

@@ -93,7 +93,7 @@ const low = await p.evaluate(() => {
   const probe = document.createElement('i'); document.body.append(probe);
   const col = (v) => { probe.style.color = `var(--${v})`; return getComputedStyle(probe).color; };
   const out = [];
-  for (const t of ['turbo', 'amber', 'phosphor', 'c64', 'paper']) {
+  for (const t of ['turbo', 'amber', 'phosphor', 'c64', 'paper', 'sunset']) {
     document.documentElement.dataset.theme = t;
     for (const [a, b] of [['fg', 'bg'], ['hi', 'bg'], ['ac', 'bg'], ['bar-fg', 'bar'], ['hot', 'bar'], ['sel-fg', 'ac'], ['btn-fg', 'btn'], ['sel-fg', 'hi']]) {
       const r = cr(col(a), col(b)); if (r < 4.5) out.push(`${t} ${a}/${b} ${r.toFixed(2)}`);
@@ -185,5 +185,47 @@ for (const [locale, es] of [['es-ES', true], ['es-MX', true], ['ca-ES', false], 
   await q.context().close();
 }
 { const q = await page(1280, 800, { locale: 'es-ES' }); await q.goto(U + '?lang=en'); await q.waitForTimeout(600); ok(await q.evaluate(() => document.documentElement.lang) === 'en', '?lang=en forces English on a Spanish browser'); await q.goto(U + '?lang=es'); await q.waitForTimeout(3600); await q.screenshot({ path: join(out, 'es-desktop.png'), fullPage: true }); await q.context().close(); }
+// ---------- programs and saved preferences ----------
+{
+  const q = await page(320, 568, { reducedMotion: 'reduce', locale: 'es-ES' });
+  await q.goto(U);
+  const el = selector => q.locator(selector);
+  const fits = () => q.evaluate(() => [...document.querySelectorAll('dialog[open], html')].every(e => e.scrollWidth <= e.clientWidth + 1));
+  ok(await el('#soundBtn').getAttribute('aria-pressed') === 'false', 'sound starts muted');
+  await el('#secretsBtn').click();
+  await el('.secrets summary').nth(1).click();
+  ok(await el('#programTitle').innerText() === 'SECRETOS.TXT' && (await el('.secrets').innerText()).includes('↑↑↓↓←→←→ B A') && await fits(), 'footer guide shows the secrets in Spanish at 320px');
+  await el('.secrets .actions button').nth(1).click();
+  ok(await el('.cartridges button').count() === 4, 'guide launches the arcade directly');
+  await q.keyboard.press('Escape');
+  await el('#soundBtn').click();
+  await el('#commandBtn').click();
+  await el('#command').pressSequentially('secretos');
+  await q.keyboard.press('Enter');
+  ok(await el('#command').isVisible() && await el('html').getAttribute('data-theme') === 'turbo' && await fits(), 'terminal captures shortcuts and fits on a phone');
+  await el('.command-keys').getByText('arcade.exe').click();
+  ok(await el('.cartridges button').count() === 4 && await fits(), 'secret launches all four cartridges');
+  await el('.cartridges button').nth(2).click();
+  await el('.arc-actions button').last().click();
+  ok(await q.evaluate(() => localStorage.getItem('rvlabs.arcade.duro')) === '1', 'cashing out saves the arcade record');
+  await q.keyboard.press('Escape');
+  await el('#islandBtn').click();
+  ok(await el('.isle-view canvas').isVisible() && !(await el('.isle-idle input').isChecked()) && await fits(), 'island fits and idle screen defaults off with reduced motion');
+  await el('#closeBtn').click();
+  await el('#parade button').first().click();
+  const first = await el('.pane.on .quip').textContent();
+  await el('.pane.on .tile').click();
+  ok(first && first !== await el('.pane.on .quip').textContent() && await el('#dexCount').textContent() === '1/' + projects.length, 'repeat visits change dialogue without double-counting');
+  for (let i = 1; i < projects.length; i++) await el('#files li').nth(i).click();
+  await q.reload();
+  await el('#dexBtn').click();
+  ok(await el('.dex-grid button:enabled').count() === projects.length && await el('html').getAttribute('data-theme') === 'sunset' && await fits(), 'collection and unlocked palette survive reload');
+  await el('#closeBtn').click();
+  ok(await el('#soundBtn').getAttribute('aria-pressed') === 'true', 'sound opt-in persists');
+  const stamp = await el('#stampImg').getAttribute('src');
+  await el('#stampBtn').click();
+  ok(await el('#stampImg').getAttribute('src') !== stamp && !await el('#post.stamped').count(), 'changing stamps leaves the postcard in place');
+  await q.context().close();
+}
 ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
 await br.close(); server.close();
