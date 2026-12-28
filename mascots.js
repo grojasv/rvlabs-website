@@ -43,6 +43,11 @@
       ['One more hill. I mean it this time.', 'Una cuesta más. Esta vez va en serio.'],
       ['My feet hurt. Both crescents.', 'Me duelen los pies. Hasta las medias lunas.'],
     ],
+    'bingo-musical': [
+      ['This is side A. Nobody skips side A.', 'Esto es la cara A. La cara A no se salta.'],
+      ['Got a pencil? I need a quick rewind.', '¿Tienes un boli? Me toca rebobinar.'],
+      ['I heard “Bingo!” It was the microwave.', 'He oído «¡Bingo!». Era el microondas.'],
+    ],
   };
 
   const hosts = RV_PROJECTS.map((project, i) => {

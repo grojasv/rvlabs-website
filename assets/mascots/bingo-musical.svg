@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 220" width="238" height="220" role="img" aria-label="Cinta">
+<svg x="8.42" y="4.72" width="221.16" height="221.16" overflow="visible" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" class="mascot-svg pose-cheer" role="img" aria-label="Cinta"><ellipse class="mascot-shadow mascot-deco" cx="100" cy="209" rx="38" ry="5.5" fill="#1c2354" opacity="0.16"/>
+    <g class="mascot-pose" transform="translate(0,-10)">
+      <g class="mascot-body">
+        <g class="mascot-leg mascot-leg-l"><path d="M79,154 Q70,174 74,188" fill="none" stroke="#1c2354" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M79,154 Q70,174 74,188" fill="none" stroke="#ff6b3d" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="mascot-leg mascot-leg-r"><path d="M121,154 Q130,174 126,188" fill="none" stroke="#1c2354" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M121,154 Q130,174 126,188" fill="none" stroke="#ff6b3d" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g class="mascot-shoe" transform="translate(72,200) rotate(20) scale(-1,1)">
+      <path d="M-12,-4 Q-13,-14 -4,-15 L5,-15 Q16,-14 20,-5 Q21,0 14,0 H-9 Q-13,0 -12,-4 Z" fill="#ffe14a" stroke="#1c2354" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-10,-3.5 H16" stroke="#e5be17" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7,-11 Q12,-10 16,-6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    </g><g class="mascot-shoe" transform="translate(128,200) rotate(-20) scale(1,1)">
+      <path d="M-12,-4 Q-13,-14 -4,-15 L5,-15 Q16,-14 20,-5 Q21,0 14,0 H-9 Q-13,0 -12,-4 Z" fill="#ffe14a" stroke="#1c2354" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M-10,-3.5 H16" stroke="#e5be17" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M7,-11 Q12,-10 16,-6" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+        <g class="mascot-arm mascot-arm-l"><path d="M34,104 Q14,80 18,44" fill="none" stroke="#1c2354" stroke-width="11.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M34,104 Q14,80 18,44" fill="none" stroke="#ff6b3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="18" cy="41" rx="8.8" ry="8.2" fill="#ffffff" stroke="#1c2354" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+     <path d="M15,38 Q18,35.5 21,37" fill="none" stroke="#d8e3f2" stroke-width="2" stroke-linecap="round"/></g><g class="mascot-arm mascot-arm-r"><path d="M166,104 Q186,80 182,44" fill="none" stroke="#1c2354" stroke-width="11.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M166,104 Q186,80 182,44" fill="none" stroke="#ff6b3d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="182" cy="41" rx="8.8" ry="8.2" fill="#ffffff" stroke="#1c2354" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+     <path d="M179,38 Q182,35.5 185,37" fill="none" stroke="#d8e3f2" stroke-width="2" stroke-linecap="round"/></g>
+        <clipPath id="mclip2"><rect x="32" y="62" width="136" height="94" rx="14"/></clipPath>
+      <clipPath id="mlabel3"><rect x="43" y="72" width="114" height="61" rx="7.5"/></clipPath>
+      <rect x="32" y="62" width="136" height="94" rx="14" fill="#ff6b3d"/>
+      <g clip-path="url(#mclip2)">
+        <rect x="32" y="62" width="136" height="10" fill="#ff9673"/>
+        <path d="M32,147 H168 V156 H32 Z M160,62 H168 V156 H160 Z" fill="#de4c23" opacity="0.6"/>
+        <path d="M46,66.5 H88" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+      </g>
+      <rect x="32" y="62" width="136" height="94" rx="14" fill="none" stroke="#1c2354" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="40" cy="70" r="2.2" fill="#1c2354"/><circle cx="160" cy="70" r="2.2" fill="#1c2354"/><circle cx="40" cy="148" r="2.2" fill="#1c2354"/><circle cx="160" cy="148" r="2.2" fill="#1c2354"/>
+      <rect x="43" y="72" width="114" height="61" rx="7.5" fill="#ffffff"/>
+      <g clip-path="url(#mlabel3)">
+        <rect x="43" y="72" width="114" height="4.6" fill="#ffe14a"/>
+        <rect x="43" y="76.6" width="114" height="3.4" fill="#8fdcd3"/>
+      </g>
+      <rect x="43" y="72" width="114" height="61" rx="7.5" fill="none" stroke="#1c2354" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M62,156 L69,137 L131,137 L138,156 Z" fill="#ffe14a" stroke="#1c2354" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M72,140.5 H128" stroke="#fff3a6" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M64,152.5 H136" stroke="#e5be17" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="81" cy="147" r="2.9" fill="#1c2354"/>
+      <circle cx="119" cy="147" r="2.9" fill="#1c2354"/>
+      <rect x="96" y="145" width="8" height="4" rx="2" fill="#1c2354"/>
+      <rect x="52" y="89" width="96" height="37" rx="18.5" fill="#1c2354"/>
+        <ellipse cx="53.5" cy="127.5" rx="6.6" ry="3.5" fill="#ff8fb3" opacity="0.92"/>
+      <ellipse cx="146.5" cy="127.5" rx="6.6" ry="3.5" fill="#ff8fb3" opacity="0.92"/>
+      <path d="M61,84 Q70.5,79.5 80,84 M120,84 Q129.5,79.5 139,84" fill="none" stroke="#1c2354" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M53,95 Q48.5,92.5 46.5,89 M56,91 Q53.5,87.5 52.5,84.5 M147,95 Q151.5,92.5 153.5,89 M144,91 Q146.5,87.5 147.5,84.5" fill="none" stroke="#1c2354" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><g class="mascot-eyes">
+        <circle cx="70.5" cy="107.5" r="13.5" fill="#ffffff"/>
+       <circle cx="70.5" cy="107.5" r="11.1" fill="none" stroke="#d8e3f2" stroke-width="2.1" stroke-dasharray="3.6 3.8"/><circle cx="129.5" cy="107.5" r="13.5" fill="#ffffff"/>
+       <circle cx="129.5" cy="107.5" r="11.1" fill="none" stroke="#d8e3f2" stroke-width="2.1" stroke-dasharray="3.6 3.8"/>
+        <path d="M63.5,109.5 Q70.5,100 77.5,109.5 M122.5,109.5 Q129.5,100 136.5,109.5" fill="none" stroke="#1c2354" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="mascot-pupils"></g>
+      </g>
+      <g class="mascot-mouth"><path d="M87,101 Q100,123 113,101 Q100,104 87,101 Z" fill="#d93860" stroke="#ffffff" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M94,113 Q100,109 106,113 Q100,119 94,113 Z" fill="#ff94b2"/></g>
+        
+      </g>
+      <polygon class="mascot-spark mascot-deco" points="34,12 37.4,18.6 44,22 37.4,25.4 34,32 30.6,25.4 24,22 30.6,18.6" fill="#ffe14a" stroke="#1c2354" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><polygon class="mascot-spark mascot-deco" points="166,11 169.1,16.9 175,20 169.1,23.1 166,29 162.9,23.1 157,20 162.9,16.9" fill="#ffe14a" stroke="#1c2354" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><polygon class="mascot-spark mascot-deco" points="16,127.5 18.2,131.8 22.5,134 18.2,136.2 16,140.5 13.8,136.2 9.5,134 13.8,131.8" fill="#ffe14a" stroke="#1c2354" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><polygon class="mascot-spark mascot-deco" points="184,127.5 186.2,131.8 190.5,134 186.2,136.2 184,140.5 181.8,136.2 177.5,134 181.8,131.8" fill="#ffe14a" stroke="#1c2354" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    </svg>
+</svg>

@@ -288,11 +288,11 @@ body:has(dialog[open]) { overflow: hidden; }
 #programBody { padding: clamp(10px, 2.5vw, 22px); overflow-wrap: anywhere; }
 #programBody:focus { outline: none; }
 @media screen {
-  .parade { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2%; }
+  .parade { display: grid; grid-template-columns: repeat(var(--across, 9), minmax(0, 1fr)); gap: 2%; }
   .parade button { width: 100%; }
 }
 @media screen and (max-width: 720px) {
-  .parade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 4%; }
+  .parade { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 3%; }
   .parade button { max-width: 96px; justify-self: center; }
   .programs { display: grid; grid-template-columns: auto auto; gap: 0 6px; justify-content: space-between; }
   .programs button { text-align: left; }

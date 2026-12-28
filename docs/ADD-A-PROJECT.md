@@ -46,7 +46,11 @@ Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google
    text, and tries the shelf with 8 and 10 projects. Open the site locally (`python3 -m http.server 8770`) and look at the new
    project at 390 × 844 and 1280 × 800.
 
-5. **The README.** Add a row to the table in `README.md`.
+5. **The fun.** Every host has a personality, all optional and keyed by the project's id: three lines in `mascots.js`, a trick in
+   `mascots.css`, a tune in `sound.js`, a MascotDex card in `dex.js`, and the trick's name in the secrets guide (`eggs.js`, both
+   languages). Without them a new host still works, with a plain hop and a stock greeting.
+
+6. **The README.** Add a row to the table in `README.md`.
 
 The site banner (`assets/og.png`) does not change: by the owner's rule it shows Bolo, Duro and Gus only, however many apps
 there are. If a mascot on it is redrawn, run `node scripts/og-site.mjs` and bump `?v=` on the `og:image` in `index.html`.

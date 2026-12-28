@@ -77,6 +77,7 @@
 
   // ---------- projects: a file list on the left, one pane per project on the right ----------
   const files = $('files'), panes = $('panes'), parade = $('parade');
+  parade.style.setProperty('--across', Math.min(P.length, 10)); // one row on a wide screen
   files.style.setProperty('--digits', String(P.length).length); // 10 and up line up with 1-9
   $('count').textContent = T.files(P.length);
   // The number keys reach the first nine projects; the hint in the status bar says so, however many there are.

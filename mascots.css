@@ -32,13 +32,15 @@
     transform-origin: top; animation: spill 1.7s steps(8) forwards;
   }
   [data-act="laboratorio-mellis"] .tile::after, [data-act="school-menu"] .tile::after,
-  [data-act="cami-a-lluc"] .tile::after {
+  [data-act="cami-a-lluc"] .tile::after, [data-act="bingo-musical"] .tile::after {
     content: "○ ° ○"; color: #a4ff6a; font-size: 32px; top: 20%; white-space: pre;
     text-shadow: 2px 2px #321533; animation: waft .88s steps(10) 2 forwards;
   }
   [data-act="school-menu"] .tile::after { content: "≋ ≋ ≋"; color: white; }
   [data-act="cami-a-lluc"] .tile::after { content: "✦ · ✦"; color: #fff885; }
   [data-act="cami-a-lluc"] .tile img { animation: moonwalk 1.6s steps(12); }
+  [data-act="bingo-musical"] .tile::after { content: "♪ ♫ ♪"; color: #1c2354; text-shadow: 2px 2px white; }
+  [data-act="bingo-musical"] .tile img { animation: rewind 1.6s steps(16); }
   [data-act="economics-game"] .tile img { animation: toss 1.3s ease-in-out; }
   [data-act="bitacora"] .tile::after {
     content: "★\A MALLORCA"; white-space: pre; right: -9px; bottom: -7px;
@@ -53,6 +55,7 @@
 @keyframes spill { from { transform: scale(0); } 70% { transform: scale(1.12,1.4); } to { transform: scale(1.12,1.4); opacity: 0; } }
 @keyframes waft { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-53px) scale(1.2); } }
 @keyframes moonwalk { 25%, 75% { transform: rotate(-10deg) translateY(-12px); } 50% { transform: rotate(12deg) translateX(8px); } }
+@keyframes rewind { 45%, 55% { transform: rotate(-720deg) scale(.86); } 70% { transform: rotate(-708deg); } 85% { transform: rotate(-732deg); } to { transform: rotate(-720deg); } }
 @keyframes toss { 50% { transform: translateY(-30px) rotateY(540deg); } to { transform: rotateY(1080deg); } }
 @keyframes jump {
   30% { transform: translateY(-26px) rotate(-8deg) scale(1.08); }

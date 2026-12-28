@@ -76,12 +76,15 @@
     }
 
     function memory(field, status, finish) {
-      const deck = window.RV_PROJECTS.slice(0, 6);
-      deck.push(...deck);
-      for (let j = deck.length - 1; j > 0; j--) {
-        const k = Math.floor(Math.random() * (j + 1));
-        [deck[j], deck[k]] = [deck[k], deck[j]];
-      }
+      const shuffle = (cards) => {
+        for (let j = cards.length - 1; j > 0; j--) {
+          const k = Math.floor(Math.random() * (j + 1));
+          [cards[j], cards[k]] = [cards[k], cards[j]];
+        }
+        return cards;
+      };
+      const cast = shuffle([...window.RV_PROJECTS]).slice(0, 6); // six different hosts every game
+      const deck = shuffle([...cast, ...cast]);
       let first, turns = 0, pairs = 0, locked = false;
       status.textContent = t('Find the pairs in as few turns as possible.', 'Encuentra las parejas en el mínimo de turnos.');
       field.className += ' pairs';

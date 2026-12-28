@@ -34,6 +34,7 @@
 | <img src="assets/mascots/bitacora.svg" width="48" alt=""> | [bitacora](https://github.com/grojasv/bitacora) | Sello, a rubber stamp, keeps your flights, trains and stays on your phone, offline, and stamps every stop. |
 | <img src="assets/mascots/school-menu.svg" width="48" alt=""> | [school-menu](https://github.com/grojasv/school-menu) | Gus, a little chef pot, serves today's school lunch and a dinner idea to go with it. |
 | <img src="assets/mascots/cami-a-lluc.svg" width="48" alt=""> | [cami-a-lluc](https://github.com/grojasv/cami-a-lluc) | Llum, a walking moon in little boots, trains you for the Palma to Lluc night walk, town by town. |
+| <img src="assets/mascots/bingo-musical.svg" width="48" alt=""> | [bingo-musical](https://github.com/grojasv/bingo-musical) | Cinta, a cassette with a face, hosts musical bingo for the whole family. In Spanish. |
 
 ## Run it locally
 

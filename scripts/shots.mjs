@@ -132,6 +132,15 @@ const RECIPES = {
       async (p, url) => { await seen(p, url); await p.goto(`${url}?season=none#/pass`); await p.locator('.pass-stamps').waitFor(); await p.waitForTimeout(1500); },
     ],
   },
+  'bingo-musical': {
+    shots: [
+      async (p, url) => { await p.goto(`${url}?season=none#/`); await p.locator('.hero').waitFor(); await p.waitForTimeout(1800); },
+      async (p, url) => { // the first line and three more songs
+        await p.goto(`${url}?season=none#/tarjeta/navidad-2026/494`); await p.locator('.player').waitFor();
+        await p.evaluate(() => [0, 1, 2, 4, 6, 11].forEach((i) => document.querySelectorAll('.square')[i].click())); await p.waitForTimeout(1500);
+      },
+    ],
+  },
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RECIPES);

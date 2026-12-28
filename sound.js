@@ -51,6 +51,7 @@
     bitacora: [3, -9, 3],
     'school-menu': [-2, 2, 5, 2, 10],
     'cami-a-lluc': [-5, 2, 7, 11],
+    'bingo-musical': [-4, 1, 5, 8, 17], // the opening of its own jingle
   };
   RVLabs.beep = (hz, seconds = .09) => tone(hz, seconds);
   RVLabs.jingle = i => {

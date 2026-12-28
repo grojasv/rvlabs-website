@@ -94,4 +94,15 @@ window.RV_PROJECTS = [
     shots: ['Llum half-way along the night route, in Binissalem', 'the Pasagüell, with five towns stamped'],
     es: { blurb: 'Llum, una luna caminante con botitas, te entrena para la marcha nocturna de Palma a Lluc: tu caminata más larga la mueve por la ruta real, y cada pueblo que pisa estampa un sello.', shots: ['Llum a media ruta nocturna, en Binissalem', 'el Pasagüell, con cinco pueblos sellados'] },
   },
+  {
+    id: 'bingo-musical',
+    name: 'Bingo Musical',
+    url: 'https://bingo.rvlabs.app/',
+    host: 'Cinta',
+    blurb: 'Cinta, a cassette with a face, hosts musical bingo for the whole family. She draws the songs, Spotify plays them and everyone marks a card on their phone.',
+    color: '#ffe14a',
+    langs: 'ES',
+    shots: ['the start, with Cinta', 'a bingo card with its first line marked'],
+    es: { blurb: 'Cinta, una casete con cara, dirige un bingo musical para toda la familia. Ella saca las canciones, Spotify las pone y cada uno marca su tarjeta en el móvil.', shots: ['el inicio, con Cinta', 'una tarjeta de bingo con la primera línea marcada'] },
+  },
 ];
