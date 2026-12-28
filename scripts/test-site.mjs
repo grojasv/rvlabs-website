@@ -68,10 +68,10 @@ p = await page(1280, 800);
 await p.addInitScript(() => sessionStorage.setItem('rvlabs.intro', '1'));
 await p.goto(U); await p.waitForTimeout(300);
 ok((await p.locator('#count').textContent()).trim() === `${projects.length} file(s)`, 'the window title counts the projects');
-ok((await p.locator('#numKeys').textContent()) === `1-${Math.min(projects.length, 9)}`, 'the status hint gives the right number keys');
+ok((await p.locator('#numKeys').textContent()) === `1-${Math.min(projects.length, 9)}${projects.length > 9 ? ', 0' : ''}`, 'the status hint gives the right number keys');
 for (const [i, pr] of projects.entries()) {
-  await p.keyboard.press(String(i + 1)); await p.waitForTimeout(350);
-  ok((await p.locator('.pane.on h3').textContent()) === pr.name, `key ${i + 1} opens ${pr.name}`);
+  await p.keyboard.press(String((i + 1) % 10)); await p.waitForTimeout(350);
+  ok((await p.locator('.pane.on h3').textContent()) === pr.name, `key ${(i + 1) % 10} opens ${pr.name}`);
   const imgs = await p.locator('.pane.on img').evaluateAll((els) => els.map((e) => ({ ok: e.complete && e.naturalWidth > 0, alt: e.alt, w: e.getAttribute('width'), src: e.src })));
   ok(imgs.length === 3 && imgs.every((m) => m.ok), `${pr.name}: mascot and both screenshots load`);
   ok(imgs.slice(1).every((m) => m.w && !/screen \d$/.test(m.alt)), `${pr.name}: screenshots have a size and say what they show`);
@@ -141,7 +141,7 @@ for (const extra of [1, 3]) {
   await p.goto(U); await p.waitForTimeout(400);
   const n = projects.length + extra;
   ok((await p.locator('#files li').count()) === n && (await p.locator('.parade button').count()) === n, `${n} projects: one row in the list and one mascot in the parade each`);
-  ok((await p.locator('#count').textContent()).trim() === `${n} file(s)` && (await p.locator('#numKeys').textContent()) === `1-${Math.min(n, 9)}`, `${n} projects: the count and the number-key hint follow`);
+  ok((await p.locator('#count').textContent()).trim() === `${n} file(s)` && (await p.locator('#numKeys').textContent()) === `1-${Math.min(n, 9)}${n > 9 ? ', 0' : ''}`, `${n} projects: the count and the number-key hint follow`);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${n} projects: no sideways scroll at 360px`);
   await p.keyboard.press(String(Math.min(n, 9))); await p.waitForTimeout(300);
   ok((await p.locator('.pane.on h3').textContent()) === [...projects.map((x) => x.name), ...Array.from({ length: extra }, (_, k) => `Fake ${k}`)][Math.min(n, 9) - 1], `${n} projects: the last number key reaches its project`);

@@ -41,6 +41,7 @@
   [data-act="cami-a-lluc"] .tile img { animation: moonwalk 1.6s steps(12); }
   [data-act="bingo-musical"] .tile::after { content: "♪ ♫ ♪"; color: #1c2354; text-shadow: 2px 2px white; }
   [data-act="bingo-musical"] .tile img { animation: rewind 1.6s steps(16); }
+  [data-act="excursions"] .tile img { animation: recolour 2s steps(14); }
   [data-act="economics-game"] .tile img { animation: toss 1.3s ease-in-out; }
   [data-act="bitacora"] .tile::after {
     content: "★\A MALLORCA"; white-space: pre; right: -9px; bottom: -7px;
@@ -56,6 +57,10 @@
 @keyframes waft { from { opacity: 0; } 30% { opacity: 1; } to { opacity: 0; transform: translateY(-53px) scale(1.2); } }
 @keyframes moonwalk { 25%, 75% { transform: rotate(-10deg) translateY(-12px); } 50% { transform: rotate(12deg) translateX(8px); } }
 @keyframes rewind { 45%, 55% { transform: rotate(-720deg) scale(.86); } 70% { transform: rotate(-708deg); } 85% { transform: rotate(-732deg); } to { transform: rotate(-720deg); } }
+@keyframes recolour {
+  12% { transform: translate(-14px,-4px) rotate(-10deg); filter: none; } 24% { transform: translate(14px,-8px) rotate(10deg); filter: grayscale(1) contrast(.6) brightness(1.35); }
+  60% { transform: none; filter: grayscale(1) contrast(.6) brightness(1.35); } 85% { transform: scale(1.14); filter: saturate(1.5); }
+}
 @keyframes toss { 50% { transform: translateY(-30px) rotateY(540deg); } to { transform: rotateY(1080deg); } }
 @keyframes jump {
   30% { transform: translateY(-26px) rotate(-8deg) scale(1.08); }

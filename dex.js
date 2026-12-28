@@ -13,6 +13,7 @@
     'school-menu': ES ? ['Cotilla', 'El último croquetón', 'Cuenta los guisantes de oído'] : ['A gossip', 'The last croqueta', 'Counts peas by ear'],
     'cami-a-lluc': ES ? ['Noctámbula', 'Galletas de Inca', 'Ilumina el interior de las botas'] : ['Night owl', 'Biscuits from Inca', 'Lights up the inside of her boots'],
     'bingo-musical': ES ? ['Nostálgica', 'Chicle de fresa', 'Adivina la canción antes de que suene'] : ['Nostalgic', 'Strawberry gum', 'Names the song before it starts'],
+    excursions: ES ? ['Friolero', 'Migas de bocadillo', 'Encuentra el sol hasta de noche'] : ['Always chilly', 'Sandwich crumbs', 'Finds a sunny spot at night'],
   };
   const key = 'rvlabs.dex';
   const found = new Set();

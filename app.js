@@ -80,9 +80,9 @@
   parade.style.setProperty('--across', Math.min(P.length, 10)); // one row on a wide screen
   files.style.setProperty('--digits', String(P.length).length); // 10 and up line up with 1-9
   $('count').textContent = T.files(P.length);
-  // The number keys reach the first nine projects; the hint in the status bar says so, however many there are.
+  // The number keys reach the first ten projects (0 is the tenth); the hint in the status bar says so, however many there are.
   const keys = Math.min(P.length, 9);
-  $('numKeys').textContent = keys > 1 ? `1-${keys}` : '1';
+  $('numKeys').textContent = keys > 1 ? `1-${keys}${P.length > 9 ? ', 0' : ''}` : '1';
   P.forEach((p, i) => {
     const li = document.createElement('li');
     li.setAttribute('role', 'option');
@@ -345,7 +345,7 @@
     const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     konami = key === KONAMI[konami] ? konami + 1 : key === KONAMI[0] ? 1 : 0;
     if (konami === KONAMI.length) { konami = 0; party(); return; }
-    if (/^[1-9]$/.test(key) && +key <= P.length) { select(+key - 1, { scroll: true }); meet(); }
+    if (/^\d$/.test(key) && (+key || 10) <= P.length) { select((+key || 10) - 1, { scroll: true }); meet(); } // 0 is the tenth
     else if ((key === 'ArrowDown' || key === 'ArrowUp') && document.activeElement === files) { e.preventDefault(); select(current + (key === 'ArrowDown' ? 1 : -1)); meet(); }
     else if (key === 'Enter' && !e.target.closest('a, button')) location.href = live(P[current]);
     else if (key === 't') nextTheme();

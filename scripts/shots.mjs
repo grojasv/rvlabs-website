@@ -141,6 +141,12 @@ const RECIPES = {
       },
     ],
   },
+  excursions: {
+    shots: [
+      async (p, url) => { await p.goto(`${url}?season=none&done=ufanes,punta-amer,dragonera,cuber`); await p.waitForTimeout(4500); },
+      async (p, url) => { await p.goto(`${url}?season=none#/`); await p.waitForTimeout(3000); await p.goto(`${url}?season=none#/step/punta-amer/3`); await p.waitForTimeout(2500); },
+    ],
+  },
 };
 
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(RECIPES);

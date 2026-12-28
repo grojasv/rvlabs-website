@@ -105,4 +105,15 @@ window.RV_PROJECTS = [
     shots: ['the start, with Cinta', 'a bingo card with its first line marked'],
     es: { blurb: 'Cinta, una casete con cara, dirige un bingo musical para toda la familia. Ella saca las canciones, Spotify las pone y cada uno marca su tarjeta en el móvil.', shots: ['el inicio, con Cinta', 'una tarjeta de bingo con la primera línea marcada'] },
   },
+  {
+    id: 'excursions',
+    name: 'Excursions',
+    url: 'https://excursions.rvlabs.app/',
+    host: 'Sargui',
+    blurb: 'Sargui, a little lizard, guides families on eight walks around Mallorca. Finish one, stamp it, and that corner of the island gets its colours back.',
+    color: '#9bd8f0',
+    langs: 'CA ES EN',
+    shots: ['the island with four corners in colour and their stamps', 'a stop on the way to the castle of Punta de n’Amer'],
+    es: { blurb: 'Sargui, una pequeña lagartija, guía a las familias por ocho excursiones de Mallorca. Al terminar una, ponéis el sello y ese rincón de la isla recupera sus colores.', shots: ['la isla con cuatro rincones en color y sus sellos', 'una parada camino del castillo de la Punta de n’Amer'] },
+  },
 ];

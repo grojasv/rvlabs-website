@@ -48,6 +48,11 @@
       ['Got a pencil? I need a quick rewind.', '¿Tienes un boli? Me toca rebobinar.'],
       ['I heard “Bingo!” It was the microwave.', 'He oído «¡Bingo!». Era el microondas.'],
     ],
+    excursions: [
+      ['This rock is mine until the sun moves.', 'Esta roca es mía hasta que se mueva el sol.'],
+      ['My tail? It took a different path.', '¿Mi cola? Se ha ido por otro camino.'],
+      ['We’re nearly there. I said that an hour ago.', 'Ya casi estamos. Lo dije hace una hora.'],
+    ],
   };
 
   const hosts = RV_PROJECTS.map((project, i) => {
