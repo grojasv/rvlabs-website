@@ -35,7 +35,7 @@
 | <img src="assets/mascots/school-menu.svg" width="48" alt=""> | [school-menu](https://github.com/grojasv/school-menu) | Gus, a little chef pot, serves today's school lunch and a dinner idea to go with it. |
 | <img src="assets/mascots/cami-a-lluc.svg" width="48" alt=""> | [cami-a-lluc](https://github.com/grojasv/cami-a-lluc) | Llum, a walking moon in little boots, trains you for the Palma to Lluc night walk, town by town. |
 | <img src="assets/mascots/bingo-musical.svg" width="48" alt=""> | [bingo-musical](https://github.com/grojasv/bingo-musical) | Cinta, a cassette with a face, hosts musical bingo for the whole family. In Spanish. |
-| <img src="assets/mascots/excursions.svg" width="48" alt=""> | [excursions](https://github.com/grojasv/excursions) | Sargui, a little lizard, guides families on eight walks around Mallorca, with a stamp for each one. |
+| <img src="assets/mascots/excursions.svg" width="48" alt=""> | [excursions](https://github.com/grojasv/excursions) | Sargui, a little lizard, guides families on walks all over Mallorca, with a stamp for each one. |
 
 ## Run it locally
 
