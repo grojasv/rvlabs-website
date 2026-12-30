@@ -128,8 +128,8 @@ window.RV_PROJECTS = [
     blurb: 'Nox, the night porter, keeps your coding agents working on your Steam Machine while you’re not playing. One button on the TV turns them on and off.',
     color: '#ff8f6b',
     langs: 'EN',
-    shots: ['the building at night, with a lit window for every project at work', 'everything off, with Nox asleep'],
+    shots: ['the building at night: people at work, others in bed, and Nox with the one who needs an answer', 'everyone asleep, Nox too'],
     wide: [true, true],
-    es: { blurb: 'Nox hace el turno de noche: tus agentes de IA programan en tu Steam Machine mientras no juegas. Se encienden y se apagan con un botón, desde la tele.', shots: ['el edificio de noche, con una ventana encendida por cada proyecto en marcha', 'todo apagado y Nox durmiendo'] },
+    es: { blurb: 'Nox hace el turno de noche: tus agentes de IA programan en tu Steam Machine mientras no juegas. Se encienden y se apagan con un botón, desde la tele.', shots: ['el edificio de noche: gente trabajando, otra en la cama y Nox con quien necesita una respuesta', 'todo el mundo durmiendo, Nox también'] },
   },
 ];
