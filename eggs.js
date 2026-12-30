@@ -52,7 +52,7 @@
     body.innerHTML = ES ? `
       <details><summary>Mascotas, trucos y tema oculto</summary>
       <p>Toca <b>RV LABS</b> cuatro veces seguidas. Bolo vendrá a reparar el logo.</p>
-      <p>Toca <b>una mascota</b> y luego su retrato. Tiene tres frases y un truco propio. Bolo saca, El Titán hace temblar la ventana, el helado se derrite y las mellis cambian el tema. Duro gira, Sello estampa, Gus suelta vapor, Llum baila, Cinta se rebobina y Sargui pierde los colores y los recupera. Activa el sonido para oír cada sintonía.</p>
+      <p>Toca <b>una mascota</b> y luego su retrato. Tiene tres frases y un truco propio. Bolo saca, El Titán hace temblar la ventana, el helado se derrite y las mellis cambian el tema. Duro gira, Sello estampa, Gus suelta vapor, Llum baila, Cinta se rebobina, Sargui pierde los colores y los recupera y Nox apaga la luz. Activa el sonido para oír cada sintonía.</p>
       <p>Elige <b>cada proyecto</b> para completar el MascotDex y desbloquear el tema Ocaso. Abre las fichas para ver los poderes inútiles.</p>
       <p>Toca <b>el reloj</b> para ver la hora de Mallorca, <b>el sello</b> para cambiarlo y <b>Tema</b> para que te saluden las mascotas.</p>
       </details><details><summary>Terminal, recreativos y código Konami</summary>
@@ -64,7 +64,7 @@
       <p><a href="?intro&amp;lang=es">Repetir el arranque</a> · Prueba <b>?lang=en</b> para ver la web en inglés.</p></details>` : `
       <details><summary>Mascots, tricks and the hidden theme</summary>
       <p>Tap <b>RV LABS</b> four times quickly. Bolo will come repair the logo.</p>
-      <p>Tap <b>a mascot</b>, then its portrait. Each has three lines and a signature trick. Bolo serves, El Titán shakes the window, ice cream melts and the twins change the theme. Duro flips, Sello stamps, Gus steams, Llum moonwalks, Cinta rewinds and Sargui loses his colours and gets them back. Turn on sound to hear each jingle.</p>
+      <p>Tap <b>a mascot</b>, then its portrait. Each has three lines and a signature trick. Bolo serves, El Titán shakes the window, ice cream melts and the twins change the theme. Duro flips, Sello stamps, Gus steams, Llum moonwalks, Cinta rewinds, Sargui loses his colours and gets them back and Nox turns off the light. Turn on sound to hear each jingle.</p>
       <p>Select <b>every project</b> to complete the MascotDex and unlock Sunset. Open the cards to discover useless superpowers.</p>
       <p>Tap <b>the clock</b> for Mallorca time, <b>the stamp</b> to swap it and <b>Theme</b> to make the mascots wave.</p>
       </details><details><summary>Terminal, arcade and Konami code</summary>

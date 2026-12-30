@@ -20,7 +20,7 @@
     tag: 'Apps pequeñas. Mascotas grandes. Hechas en Mallorca.',
     wProjects: '═ PROYECTOS ═', wAbout: '═ ACERCA.TXT ═', wContact: '═ POSTAL.EXE ═',
     about1: '¡Hola! Soy Guille. Hago apps pequeñas para la gente que tengo cerca, desde Mallorca.',
-    about2: 'Cada una tiene su mascota, con voz y sintonía propias, tres idiomas y ni un solo paso de build. Todas se instalan en el móvil y funcionan sin conexión, hacen tarjetas para compartir y guardan copia de tus datos, y las mascotas se disfrazan en las fiestas. Todo el código es público.',
+    about2: 'Cada una tiene su mascota, con voz y sintonía propias, tres idiomas y ni un solo paso de build. Todas se instalan en el móvil y funcionan sin conexión, hacen tarjetas para compartir y guardan copia de tus datos, y las mascotas se disfrazan en las fiestas. La excepción es Vibe Mode, que vive en una Steam Machine. Todo el código es público.',
     about3: 'Ese es el turno de noche. De día soy product engineer en Barkibu, donde cuido de la tarjeta con la que se paga al veterinario y mantengo producción en marcha con una flota de agentes de IA.',
     contact: '¿Has pillado un bug, quieres una app o solo pasabas a saludar? Manda una postal a Mallorca.',
     send: '► Mandar una postal', copy: 'Copiar dirección',
@@ -28,8 +28,8 @@
     title: 'RV Labs · apps pequeñas con mascotas grandes',
     description: 'RV Labs: apps pequeñas con mascotas grandes, hechas en Mallorca por Guille.',
     news: '── NOVEDADES ──',
-    files: (n) => ` ${n} archivo(s)`, host: 'Presenta', play: '► Abrir', source: 'Código',
-    jumps: (h) => `${h} salta`, from: (h, n) => `${h}, de ${n}`, phone: (n, alt) => `${n} en un móvil: ${alt}`, screen: 'pantalla',
+    files: (n) => ` ${n} archivo(s)`, host: 'Presenta', play: '► Abrir', install: '► Instalar', source: 'Código',
+    jumps: (h) => `${h} salta`, from: (h, n) => `${h}, de ${n}`, phone: (n, alt) => `${n} en un móvil: ${alt}`, tv: (n, alt) => `${n} en la tele: ${alt}`, screen: 'pantalla',
     labels: { Menu: 'Menú', 'The mascots': 'Las mascotas', Projects: 'Proyectos', Shortcuts: 'Atajos' },
     themes: ['Azul turbo', 'Ámbar', 'Fósforo', 'C64', 'Papel'], on: 'sí', off: 'no',
     notes: ['¡Hola, Guille! Tengo una idea para una app…', '¡Hola! Creo que he pillado un bug…', '¡Hola desde lejos! Me encantan las mascotas.', '¡Hola! ¿Bolo también me cuenta los puntos a mí?'],
@@ -39,8 +39,8 @@
     locale: 'es-ES',
   } : {
     news: '── WHAT’S NEW ──',
-    files: (n) => ` ${n} file(s)`, host: 'Host', play: '► Play', source: 'Source',
-    jumps: (h) => `${h} jumps`, from: (h, n) => `${h}, from ${n}`, phone: (n, alt) => `${n} on a phone: ${alt}`, screen: 'screen',
+    files: (n) => ` ${n} file(s)`, host: 'Host', play: '► Play', install: '► Install', source: 'Source',
+    jumps: (h) => `${h} jumps`, from: (h, n) => `${h}, from ${n}`, phone: (n, alt) => `${n} on a phone: ${alt}`, tv: (n, alt) => `${n} on the TV: ${alt}`, screen: 'screen',
     themes: ['Turbo blue', 'Amber', 'Phosphor', 'C64', 'Paper'], on: 'on', off: 'off',
     notes: ['Hola Guille! I have an idea for an app…', 'Hola! I think I found a bug…', 'Hola from far away! Love the mascots.', 'Hola! Can Bolo count my points too?'],
     sending: 'send postcard.txt', sent: (m) => `1 postcard(s) sent to ${m}. Opening your mail app…`,
@@ -60,7 +60,7 @@
 
   // Each app's own address comes from its entry (app.json's url). No address, no Play button and an error: the test fails on it.
   const live = (p) => p.url || (console.error(`${p.id}: no url in projects.js`), '');
-  const source = (p) => `https://github.com/grojasv/${p.id}`;
+  const source = (p) => `https://github.com/grojasv/${p.repo || p.id}`;
   const mascot = (p) => `assets/mascots/${p.id}.svg`;
 
   // ---------- logo ----------
@@ -77,7 +77,8 @@
 
   // ---------- projects: a file list on the left, one pane per project on the right ----------
   const files = $('files'), panes = $('panes'), parade = $('parade');
-  parade.style.setProperty('--across', Math.min(P.length, 10)); // one row on a wide screen
+  parade.style.setProperty('--across', Math.min(P.length, 12)); // one row on a wide screen
+  parade.style.setProperty('--phone', P.length > 10 ? 6 : 5); // two rows on a phone, up to twelve
   files.style.setProperty('--digits', String(P.length).length); // 10 and up line up with 1-9
   $('count').textContent = T.files(P.length);
   // The number keys reach the first ten projects (0 is the tenth); the hint in the status bar says so, however many there are.
@@ -97,9 +98,9 @@
     pane.style.setProperty('--c', p.color);
     const shots = [1, 2].map((n) => {
       const wide = p.wide && p.wide[n - 1];
-      const [w, h] = wide ? [1099, 508] : [508, 1099];
+      const [w, h] = p.tv ? [1099, 618] : wide ? [1099, 508] : [508, 1099];
       const alt = (loc(p, 'shots') || [])[n - 1] || `${T.screen} ${n}`;
-      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${T.phone(p.name, alt)}" width="${w}" height="${h}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
+      return `<img src="assets/shots/${p.id}-${n}.jpg" alt="${(p.tv ? T.tv : T.phone)(p.name, alt)}" width="${w}" height="${h}" loading="lazy"${wide ? ' class="wide"' : ''}>`;
     }).join('');
     pane.innerHTML = `
       <div class="pane-top">
@@ -110,7 +111,7 @@
         </div>
       </div>
       <p class="blurb">${loc(p, 'blurb')}</p>
-      <p class="actions">${live(p) ? `<a class="btn" href="${live(p)}">${T.play}</a>` : ''}<a class="btn alt" href="${source(p)}">${T.source}</a></p>
+      <p class="actions">${live(p) ? `<a class="btn" href="${live(p)}">${p.tv ? T.install : T.play}</a>` : ''}<a class="btn alt" href="${source(p)}">${T.source}</a></p>
       <div class="news" hidden></div>
       <figure class="shots">${shots}</figure>`;
     panes.append(pane);
@@ -169,7 +170,7 @@
     return d.toLocaleDateString(T.locale, { day: '2-digit', month: 'short', ...year }).toUpperCase().replace('.', '');
   };
   P.forEach(async (p, i) => {
-    if (!p.url) return; // no address, nowhere to read from (and live() has already said so)
+    if (!p.url || p.tv) return; // no address, nowhere to read from (and live() has already said so)
     try {
       const r = await fetch(`${p.url}data/news.json`);
       if (!r.ok) return;

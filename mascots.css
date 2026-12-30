@@ -32,7 +32,8 @@
     transform-origin: top; animation: spill 1.7s steps(8) forwards;
   }
   [data-act="laboratorio-mellis"] .tile::after, [data-act="school-menu"] .tile::after,
-  [data-act="cami-a-lluc"] .tile::after, [data-act="bingo-musical"] .tile::after {
+  [data-act="cami-a-lluc"] .tile::after, [data-act="bingo-musical"] .tile::after,
+  [data-act="vibe-mode"] .tile::after {
     content: "○ ° ○"; color: #a4ff6a; font-size: 32px; top: 20%; white-space: pre;
     text-shadow: 2px 2px #321533; animation: waft .88s steps(10) 2 forwards;
   }
@@ -42,6 +43,8 @@
   [data-act="bingo-musical"] .tile::after { content: "♪ ♫ ♪"; color: #1c2354; text-shadow: 2px 2px white; }
   [data-act="bingo-musical"] .tile img { animation: rewind 1.6s steps(16); }
   [data-act="excursions"] .tile img { animation: recolour 2s steps(14); }
+  [data-act="vibe-mode"] .tile { animation: lights-out 1.8s steps(1); }
+  [data-act="vibe-mode"] .tile::after { content: "z Z z"; color: #ffd873; }
   [data-act="economics-game"] .tile img { animation: toss 1.3s ease-in-out; }
   [data-act="bitacora"] .tile::after {
     content: "★\A MALLORCA"; white-space: pre; right: -9px; bottom: -7px;
@@ -61,6 +64,7 @@
   12% { transform: translate(-14px,-4px) rotate(-10deg); filter: none; } 24% { transform: translate(14px,-8px) rotate(10deg); filter: grayscale(1) contrast(.6) brightness(1.35); }
   60% { transform: none; filter: grayscale(1) contrast(.6) brightness(1.35); } 85% { transform: scale(1.14); filter: saturate(1.5); }
 }
+@keyframes lights-out { 8%, 20% { background: #10163a; } 14% { background: var(--c); } 26%, 80% { background: #10163a; } }
 @keyframes toss { 50% { transform: translateY(-30px) rotateY(540deg); } to { transform: rotateY(1080deg); } }
 @keyframes jump {
   30% { transform: translateY(-26px) rotate(-8deg) scale(1.08); }

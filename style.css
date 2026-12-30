@@ -292,7 +292,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .parade button { width: 100%; }
 }
 @media screen and (max-width: 720px) {
-  .parade { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 3%; }
+  .parade { grid-template-columns: repeat(var(--phone, 5), minmax(0, 1fr)); gap: 12px 3%; }
   .parade button { max-width: 96px; justify-self: center; }
   .programs { display: grid; grid-template-columns: auto auto; gap: 0 6px; justify-content: space-between; }
   .programs button { text-align: left; }

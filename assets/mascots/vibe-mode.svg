@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" width="220" height="230" role="img" aria-label="Nox, a small cube with a night porter's cap, a lantern and a ring of keys">
+<ellipse cx="110" cy="221" rx="58" ry="5" fill="#181723" opacity=".18"/>
+<g stroke="#181723" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M84 188V210M136 188V210" fill="none" stroke-width="11"/><path d="M84 188V210M136 188V210" fill="none" stroke="#74496a" stroke-width="5.5"/>
+<path d="M64 217Q64 204 80 204H92V217ZM156 217Q156 204 140 204H128V217Z" fill="#74496a"/>
+<path d="M48 138Q28 140 27 156" fill="none" stroke-width="11"/><path d="M48 138Q28 140 27 156" fill="none" stroke="#74496a" stroke-width="5.5"/>
+<path d="M172 134Q194 124 193 98" fill="none" stroke-width="11"/><path d="M172 134Q194 124 193 98" fill="none" stroke="#74496a" stroke-width="5.5"/>
+<rect x="46" y="76" width="128" height="116" rx="19" fill="#454b8f"/>
+<path d="M157 78Q172 81 172 97V173Q172 189 157 191Q163 184 163 172V96Q163 84 157 78Z" fill="#33386f" stroke="none"/>
+<rect x="60" y="93" width="94" height="58" rx="13" fill="#10163a"/>
+<path d="M92 177H122" stroke="#ffd873" stroke-width="5"/>
+</g>
+<g fill="#ffd873"><rect x="77" y="107" width="13" height="22" rx="6.500"/><rect x="124" y="107" width="13" height="22" rx="6.500"/></g>
+<path d="M98 132Q107 141 116 132" fill="none" stroke="#ffd873" stroke-width="4" stroke-linecap="round"/>
+<g fill="#ff8f6b" opacity=".75"><ellipse cx="73" cy="137" rx="6" ry="3.500"/><ellipse cx="141" cy="137" rx="6" ry="3.500"/></g>
+<g stroke="#181723" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">
+<path d="M56 62Q48 26 74 24Q110 12 146 24Q172 26 164 62Z" fill="#d8503f"/>
+<path d="M55 56Q110 44 165 56L166 74Q110 62 54 74Z" fill="#ffd873"/>
+<path d="M54 74Q110 60 166 74Q160 88 110 86Q60 88 54 74Z" fill="#2a1f3d"/>
+<path d="M118 34A13 13 0 1 0 118 52A10.500 10.500 0 0 1 118 34Z" fill="#fffdf3" stroke-width="2.500"/>
+<circle cx="27" cy="160" r="9" fill="#fffdf3"/>
+<g fill="#ffd873" stroke-width="2.500"><g transform="translate(184 113) rotate(24)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g><g transform="translate(204 113) rotate(-24)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g><g transform="translate(194 117)"><path d="M-3.500 0V30H3.500V26H10V20H3.500V0Z"/></g></g>
+<circle cx="194" cy="105" r="13" fill="none" stroke-width="7.500"/><circle cx="194" cy="105" r="13" fill="none" stroke="#ffd873" stroke-width="3"/>
+<circle cx="194" cy="91" r="9" fill="#fffdf3"/>
+<path d="M18 172Q27 162 36 172" fill="none"/>
+<path d="M14 174H40L43 204H11Z" fill="#ffd873"/><path d="M11 204H43V211H11ZM16 168H38V175H16Z" fill="#2a1f3d"/>
+<path d="M27 184Q34 192 27 199Q20 192 27 184Z" fill="#ff8f6b" stroke-width="2"/>
+</g></svg>

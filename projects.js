@@ -3,6 +3,8 @@
 // Fields: id (the repo name), name, url (the app's own address, https://<subdomain>.rvlabs.app/: Play links there and What's new is read from there), host (the mascot), blurb (one or two short sentences),
 // color (the mascot tile), langs, shots (what each screenshot shows, for its alt text), wide (which shots are landscape).
 // es: the Spanish blurb and shots (and host, when it changes), shown to Spanish browsers. Keep it as informal as the English.
+// tv: a program for a TV instead of a web app. It has no address of its own, so url is where to install it, there is no What's new, and its shots are 16:9.
+// repo: the GitHub repo, when its name is not the id.
 // The id, name, url, host, color and langs come from the app's app.json: rvlabs-skeleton's scripts/shelf.mjs prints them. See docs/ADD-A-PROJECT.md.
 window.RV_PROJECTS = [
   {
@@ -115,5 +117,19 @@ window.RV_PROJECTS = [
     langs: 'CA ES EN',
     shots: ['the island with four corners in colour and their stamps', 'a stop on the way to the castle of Punta de n’Amer'],
     es: { blurb: 'Sargui, una pequeña lagartija, guía a las familias de excursión por toda Mallorca. Al terminar una, ponéis el sello y ese rincón de la isla recupera sus colores.', shots: ['la isla con cuatro rincones en color y sus sellos', 'una parada camino del castillo de la Punta de n’Amer'] },
+  },
+  {
+    id: 'vibe-mode',
+    repo: 'steam-machine-vibe-mode',
+    tv: true,
+    name: 'Vibe Mode',
+    url: 'https://github.com/grojasv/steam-machine-vibe-mode#install',
+    host: 'Nox',
+    blurb: 'Nox, the night porter, keeps your coding agents working on your Steam Machine while you’re not playing. One button on the TV turns them on and off.',
+    color: '#ff8f6b',
+    langs: 'EN',
+    shots: ['the building at night, with a lit window for every project at work', 'everything off, with Nox asleep'],
+    wide: [true, true],
+    es: { blurb: 'Nox hace el turno de noche: tus agentes de IA programan en tu Steam Machine mientras no juegas. Se encienden y se apagan con un botón, desde la tele.', shots: ['el edificio de noche, con una ventana encendida por cada proyecto en marcha', 'todo apagado y Nox durmiendo'] },
   },
 ];

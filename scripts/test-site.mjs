@@ -70,13 +70,15 @@ await p.goto(U); await p.waitForTimeout(300);
 ok((await p.locator('#count').textContent()).trim() === `${projects.length} file(s)`, 'the window title counts the projects');
 ok((await p.locator('#numKeys').textContent()) === `1-${Math.min(projects.length, 9)}${projects.length > 9 ? ', 0' : ''}`, 'the status hint gives the right number keys');
 for (const [i, pr] of projects.entries()) {
-  await p.keyboard.press(String((i + 1) % 10)); await p.waitForTimeout(350);
-  ok((await p.locator('.pane.on h3').textContent()) === pr.name, `key ${(i + 1) % 10} opens ${pr.name}`);
+  const how = i < 10 ? `key ${(i + 1) % 10}` : 'a click'; // the number keys reach ten projects
+  if (i < 10) await p.keyboard.press(String((i + 1) % 10)); else await p.locator('#files li').nth(i).evaluate((e) => e.click()); // no real click: the focus check below starts from the top
+  await p.waitForTimeout(350);
+  ok((await p.locator('.pane.on h3').textContent()) === pr.name, `${how} opens ${pr.name}`);
   const imgs = await p.locator('.pane.on img').evaluateAll((els) => els.map((e) => ({ ok: e.complete && e.naturalWidth > 0, alt: e.alt, w: e.getAttribute('width'), src: e.src })));
   ok(imgs.length === 3 && imgs.every((m) => m.ok), `${pr.name}: mascot and both screenshots load`);
   ok(imgs.slice(1).every((m) => m.w && !/screen \d$/.test(m.alt)), `${pr.name}: screenshots have a size and say what they show`);
   ok(pr.shots && pr.shots.length === 2 && pr.blurb.length <= 180, `${pr.name}: projects.js entry has two shot captions and a short blurb`);
-  ok(/^https:\/\/[a-z0-9-]+\.rvlabs\.app\/$/.test(pr.url || '') && await p.locator('.pane.on .btn').first().getAttribute('href') === pr.url, `${pr.name}: Play opens its own address, ${pr.url}`);
+  ok((pr.tv ? /^https:\/\/github\.com\/grojasv\// : /^https:\/\/[a-z0-9-]+\.rvlabs\.app\/$/).test(pr.url || '') && await p.locator('.pane.on .btn').first().getAttribute('href') === pr.url, `${pr.name}: Play opens its own address, ${pr.url}`);
 }
 // ---------- the head: title, description, link preview, icons ----------
 const head = await p.evaluate(() => {
@@ -154,7 +156,7 @@ for (const extra of [1, 3]) {
   ok(first.shown && /WHAT’S NEW/.test(first.head) && first.lines.length === 2 && /03 JAN 2020 · v0\.3\.0★ news 3 now/.test(first.lines[0]) && /news 2/.test(first.lines[1]), `a pane shows the app's two newest lines, newest first, with date and version: ${first.lines.join(' / ')}`);
   ok(!/<b>/.test(first.html), 'a news line is shown as text, never as markup');
   const all = await q.locator('.pane .news').evaluateAll((els) => els.filter((e) => !e.hidden && e.querySelector('li')).length);
-  ok(all === projects.length, 'every project has its news');
+  ok(all === projects.filter((x) => !x.tv).length, 'every web app has its news');
   const mi = projects.findIndex((x) => x.id === 'laboratorio-mellis');
   if (mi >= 0) ok(/^03 FEB 2020♥ New game! Months Memory$/.test(await q.locator('.pane').nth(mi).locator('.news li').textContent()), 'an entry with a title and no version reads right');
   await q.screenshot({ path: join(out, 'news.png') });

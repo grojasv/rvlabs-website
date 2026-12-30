@@ -54,3 +54,9 @@ Setup: `export PATH=/opt/homebrew/bin:$PATH` and `npm i playwright-core` (Google
 
 The site banner (`assets/og.png`) does not change: by the owner's rule it shows Bolo, Duro and Gus only, however many apps
 there are. If a mascot on it is redrawn, run `node scripts/og-site.mjs` and bump `?v=` on the `og:image` in `index.html`.
+
+## A project that is not a web app
+
+Vibe Mode runs on a TV, so it has no `rvlabs.app` address. Its entry has `tv: true`: `url` is where to install it, the button says
+**► Install**, there is no What's new and both screenshots are 16:9 (1099 × 618, with `wide: [true, true]`). `repo` is the GitHub repo
+when its name is not the id. `scripts/shots.mjs` has no recipe for it: the pictures come from the project's own `docs/fake.py`.

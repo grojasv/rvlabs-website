@@ -53,6 +53,11 @@
       ['My tail? It took a different path.', '¿Mi cola? Se ha ido por otro camino.'],
       ['We’re nearly there. I said that an hour ago.', 'Ya casi estamos. Lo dije hace una hora.'],
     ],
+    'vibe-mode': [
+      ['Shh. Third floor is still compiling.', 'Chist. En el tercero siguen compilando.'],
+      ['You go and play. I’ll mind the agents.', 'Tú juega. Ya vigilo yo a los agentes.'],
+      ['Lights out! …Who said “one more commit”?', '¡Luces fuera! …¿Quién ha dicho «un commit más»?'],
+    ],
   };
 
   const hosts = RV_PROJECTS.map((project, i) => {

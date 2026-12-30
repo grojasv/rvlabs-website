@@ -14,6 +14,7 @@
     'cami-a-lluc': ES ? ['Noctámbula', 'Galletas de Inca', 'Ilumina el interior de las botas'] : ['Night owl', 'Biscuits from Inca', 'Lights up the inside of her boots'],
     'bingo-musical': ES ? ['Nostálgica', 'Chicle de fresa', 'Adivina la canción antes de que suene'] : ['Nostalgic', 'Strawberry gum', 'Names the song before it starts'],
     excursions: ES ? ['Friolero', 'Migas de bocadillo', 'Encuentra el sol hasta de noche'] : ['Always chilly', 'Sandwich crumbs', 'Finds a sunny spot at night'],
+    'vibe-mode': ES ? ['Discreción absoluta', 'Tostadas de medianoche', 'Sabe qué luz te has dejado encendida'] : ['Discreet', 'Midnight toast', 'Knows which light you left on'],
   };
   const key = 'rvlabs.dex';
   const found = new Set();
